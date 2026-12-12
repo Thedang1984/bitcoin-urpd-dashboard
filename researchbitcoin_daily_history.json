@@ -731,6 +731,42 @@
    "supply_in_loss_percent": 0.61337594753214,
    "sth_realized_price": 66895.33704657109,
    "lth_realized_price": 47781.484337048845
+  },
+  "2026-12-06": {
+   "supply_in_loss": 11901247.66584726,
+   "supply_in_loss_percent": 0.5914659352192457,
+   "sth_realized_price": 65135.57893973251,
+   "lth_realized_price": 47787.78601942768
+  },
+  "2026-12-07": {
+   "supply_in_loss": 11247650.62110869,
+   "supply_in_loss_percent": 0.5589723859702435,
+   "sth_realized_price": 64636.77308624492,
+   "lth_realized_price": 47698.36691688528
+  },
+  "2026-12-08": {
+   "supply_in_loss": 11260452.68577157,
+   "supply_in_loss_percent": 0.5595969564812153,
+   "sth_realized_price": 64147.605098874694,
+   "lth_realized_price": 47553.42139211905
+  },
+  "2026-12-09": {
+   "supply_in_loss": 10828791.98865084,
+   "supply_in_loss_percent": 0.5381342060621582,
+   "sth_realized_price": 63782.99701912389,
+   "lth_realized_price": 47471.52215611124
+  },
+  "2026-12-10": {
+   "supply_in_loss": 11715261.45731567,
+   "supply_in_loss_percent": 0.5821746118240629,
+   "sth_realized_price": 62812.338648634686,
+   "lth_realized_price": 47552.61306299297
+  },
+  "2026-12-11": {
+   "supply_in_loss": 11583433.91411421,
+   "supply_in_loss_percent": 0.5756133249877878,
+   "sth_realized_price": 61751.909315478384,
+   "lth_realized_price": 47495.728863475626
   }
  },
  "last_attempt_date": "2026-10-30",
@@ -835,5 +871,5 @@
  },
  "last_manual_batch_date": "2026-09-28",
  "last_manual_batch_status": "✓ realizedprofit: đã có cache | ✓ realizedloss: đã có cache | ✓ supply_in_loss: đã có cache | ✓ supply_in_loss_percent: đã có cache | ✓ price: đã có cache",
- "updated_at_utc": "2026-12-06 02:18"
+ "updated_at_utc": "2026-12-12 15:56"
 }
