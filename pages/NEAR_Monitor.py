@@ -33,7 +33,7 @@ from plotly.subplots import make_subplots
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # để import ui_theme ở gốc repo
 import ui_theme as ui   # noqa: E402  — V5.10: giao diện chung
 
-NEAR_VERSION = "V5.10"
+NEAR_VERSION = "V5.11"
 UPDATE_MODE = "--update-data" in sys.argv
 FAST_MODE = "--fast" in sys.argv or os.environ.get("NEAR_FAST") == "1"   # V5.8: lần chạy nhanh mỗi giờ — chỉ quét chuyển lớn + cảnh báo
 
@@ -42,7 +42,13 @@ WATCHLIST_FILE = "near_watchlist.txt"
 ETF_FILE = "etf_flows_history.json"   # app BTC lấy dòng tiền ETF (gồm ETF NEAR) từ SoSoValue
 BTC_PRICE_FILE = "bgeometrics_realized_pl_history.json"   # dùng lại giá BTC của app BTC để tính NEAR/BTC
 NEAR_CG_ID = "near"
-RPC_URLS = ["https://rpc.mainnet.fastnear.com", "https://free.rpc.fastnear.com", "https://rpc.mainnet.near.org"]
+# V5.11: 5 RPC công khai, gọi xoay vòng + nghỉ khi bị chặn (429) để không dồn vào 1 máy chủ
+RPC_URLS = ["https://rpc.mainnet.fastnear.com", "https://free.rpc.fastnear.com", "https://near.drpc.org",
+            "https://rpc.shitzuapes.xyz", "https://rpc.mainnet.near.org"]
+RPC_MIN_INTERVAL = 0.12         # tối thiểu 0,12 giây giữa 2 lần gọi RPC
+RPC_COOLDOWN_429 = 90           # máy chủ trả 429 → nghỉ 90 giây
+RPC_COOLDOWN_ERR = 300          # máy chủ lỗi (5xx, 403…) → nghỉ 5 phút
+_RPC = {"i": 0, "cool": {}, "last": 0.0, "calls": 0, "429": 0}
 YOCTO = 1e24
 HISTORY_DAYS = 730
 VN_TZ = timezone(timedelta(hours=7))
@@ -258,19 +264,53 @@ def fetch_candles(days=60):
     raise RuntimeError(" | ".join(errors))
 
 
+class RpcLogicError(RuntimeError):
+    """Lỗi logic từ RPC (vd tài khoản không tồn tại) — không cần thử máy chủ khác."""
+
+
 def near_rpc(method, params):
-    last = None
-    for url in RPC_URLS:
+    """V5.11 — gọi RPC xoay vòng nhiều máy chủ, giãn nhịp, máy chủ nào trả 429/lỗi thì cho nghỉ rồi dùng máy chủ khác."""
+    wait = _RPC["last"] + RPC_MIN_INTERVAL - time.time()
+    if wait > 0:
+        time.sleep(wait)
+    n, last = len(RPC_URLS), None
+    for k in range(n * 2):
+        url = RPC_URLS[(_RPC["i"] + k) % n]
+        if k < n and _RPC["cool"].get(url, 0) > time.time():
+            continue                                   # đang nghỉ → thử máy chủ khác
+        if k == n:
+            time.sleep(3)                              # vòng 2: mọi máy chủ đều bận → đợi chút rồi thử lại tất cả
         try:
+            _RPC["calls"] += 1
             r = requests.post(url, json={"jsonrpc": "2.0", "id": "near-monitor", "method": method, "params": params},
-                              headers={"content-type": "application/json"}, timeout=25)
-            r.raise_for_status()
+                              headers={"content-type": "application/json"}, timeout=20)
+            if r.status_code == 429:
+                _RPC["429"] += 1
+                _RPC["cool"][url] = time.time() + RPC_COOLDOWN_429
+                last = RuntimeError(f"429 {url}")
+                continue
+            if r.status_code >= 400:
+                _RPC["cool"][url] = time.time() + RPC_COOLDOWN_ERR
+                last = RuntimeError(f"HTTP {r.status_code} {url}")
+                continue
             j = r.json()
-            if j.get("error"):
-                raise RuntimeError(str(j["error"])[:200])
+            err = j.get("error")
+            if err:
+                txt = str(err)
+                if any(w in txt for w in ("TIMEOUT", "INTERNAL", "Too Many", "rate")):
+                    _RPC["cool"][url] = time.time() + RPC_COOLDOWN_429
+                    last = RuntimeError(txt[:160])
+                    continue
+                raise RpcLogicError(txt[:200])
+            _RPC["i"] = (_RPC["i"] + k + 1) % n         # lần sau bắt đầu từ máy chủ kế tiếp
+            _RPC["last"] = time.time()
             return j.get("result", {})
+        except RpcLogicError:
+            raise
         except Exception as e:
             last = e
+            _RPC["cool"][url] = time.time() + 30
+    _RPC["last"] = time.time()
     raise RuntimeError(f"NEAR RPC lỗi: {last}")
 
 
@@ -315,6 +355,10 @@ NB_DAILY_CAP_FREE = 300        # V5.8: NearBlocks miễn phí 333 lượt/ngày 
 NB_PAUSE_FREE = 10.5            # giãn 10,5 giây/lượt để không vượt 6 lượt/phút
 NB_PAUSE_KEY = 0.5
 FP_RESYNC_DAYS = 3              # ví "đứng im" vẫn quét lại sau 3 ngày cho chắc
+FP_IDLE_AFTER_H = 24            # V5.11: ví không đổi dấu vân tay ≥ 24 giờ = "đứng im lâu"
+FP_CHECK_IDLE_MIN = 120         # … chỉ kiểm tra lại dấu vân tay mỗi 120 phút (thay vì mỗi 30 phút)
+FP_CHECK_EMPTY_MIN = 360        # ví con rỗng (< 1 NEAR) đứng im: mỗi 6 giờ
+FN_429_BACKOFF = (20, 45, 90)   # V5.11: FastNear trả 429 → nghỉ 20/45/90 giây rồi thử lại (3 lần mới bỏ)
 TRANSFER_INTERVAL_H = 2         # nhờ lọc bằng dấu vân tay RPC, quét chuyển lớn mỗi lần chạy (2 giờ)
 # Nguồn thứ 2 (V5.5): FastNear Transfers API — miễn phí, không cần key, lọc sẵn theo số NEAR tối thiểu.
 # Đo thực tế 17/11/2026: ~9–10 lượt/phút không key → giãn 7 giây/lượt. Có FASTNEAR_API_KEY thì nhanh hơn.
@@ -323,7 +367,7 @@ FN_MAX_CALLS_FREE = 54          # V5.8: 36 → 54 lượt/lần (~6,3 phút), Fa
 FN_MAX_CALLS_FAST = 90          # V5.9.1: lần chạy nhanh (mỗi 30 phút) quét tới 90 ví (~10,5 phút)
 ALERT_LOOP_WAIT_H = 5           # V5.9.1: ví từng chạy vòng tròn → chờ 5 giờ xem có rút lại không rồi mới cảnh báo
 FN_MAX_CALLS_KEY = 60
-FN_PAUSE_FREE = 7.0
+FN_PAUSE_FREE = 8.0             # V5.11: 7 → 8 giây/lượt (FastNear chặn nhanh hơn trước)
 FN_PAUSE_KEY = 0.3
 # V5.9.2 — GitHub bỏ lỡ phần lớn lần chạy theo lịch → mỗi lần chạy tự tăng lượt quét theo khoảng trống thời gian
 FN_MAX_CALLS_CATCHUP = 200      # tối đa 200 lượt FastNear/lần khi đã lâu không quét (~23 phút)
@@ -617,18 +661,46 @@ def update_big_transfers(data, watch, key="", fn_key=""):
     resync = (now - timedelta(days=FP_RESYNC_DAYS)).strftime("%Y-%m-%d %H:%M")
     resync_empty = (now - timedelta(days=EMPTY_CHILD_RESYNC_DAYS)).strftime("%Y-%m-%d %H:%M")
     fps, targets, idle = {}, [], 0
+    # V5.11 — giảm lượt RPC: ví đứng im lâu chỉ kiểm tra dấu vân tay mỗi 2 giờ (ví con rỗng: 6 giờ);
+    # ví sàn, ví vừa hủy stake, ví đang bám, ví trung tâm/bridge luôn kiểm tra mỗi lần chạy.
+    always = set(exch) | set(movers) | set(follow) | set(BRIDGE_HUBS) | set(HUB_ACCOUNTS)
+    fp_skipped = 0
     for a in candidates:
+        prev0 = scan_fp.get(a) or {}
+        if a not in always and prev0.get("fp") and prev0.get("chk"):
+            try:
+                quiet_h = (now - datetime.strptime(prev0.get("chg") or prev0["t"], "%Y-%m-%d %H:%M")
+                           .replace(tzinfo=timezone.utc)).total_seconds() / 3600
+                since_chk = (now - datetime.strptime(prev0["chk"], "%Y-%m-%d %H:%M")
+                             .replace(tzinfo=timezone.utc)).total_seconds() / 60
+            except Exception:
+                quiet_h, since_chk = 0, 9999
+            empty = (children.get(a) or {}).get("bal") is not None and children[a]["bal"] < CHILD_EMPTY_NEAR
+            gap = FP_CHECK_EMPTY_MIN if empty else FP_CHECK_IDLE_MIN
+            if quiet_h >= FP_IDLE_AFTER_H and since_chk < gap and prev0.get("t", "") >= resync:
+                fps[a] = prev0["fp"]
+                fp_skipped += 1
+                idle += 1
+                continue
         try:
             fps[a] = account_fingerprint(a)
         except Exception:
             fps[a] = None                       # RPC lỗi → cứ quét cho chắc
+        if fps[a] is not None:
+            ent = scan_fp.setdefault(a, {})
+            if ent.get("fp") and ent.get("fp") != fps[a]:
+                ent["chg"] = now_s
+            elif not ent.get("chg"):
+                ent["chg"] = ent.get("t") or now_s     # chưa có mốc đổi → coi như im từ lần quét gần nhất
+            ent["chk"] = now_s
+            ent.setdefault("t", "")
         c = children.get(a)
         if c is not None and fps[a] is not None:
             c["bal"] = fps[a][0]
             if c.get("fp") != fps[a]:
                 c["active"] = now_s            # số dư hoặc nonce đổi = ví còn hoạt động (kể cả giao dịch nhỏ)
                 c["fp"] = fps[a]
-        prev = scan_fp.get(a) or {}
+        prev = prev0
         rs = resync_empty if (c is not None and fps[a] is not None and fps[a][0] < CHILD_EMPTY_NEAR) else resync
         if fps[a] is not None and prev.get("fp") == fps[a] and prev.get("t", "") >= rs:
             idle += 1
@@ -692,13 +764,16 @@ def update_big_transfers(data, watch, key="", fn_key=""):
     fn_base = FN_MAX_CALLS_FAST if FAST_MODE else FN_MAX_CALLS_FREE
     fn_max = FN_MAX_CALLS_KEY if fn_key else min(int(fn_base * mult),
                                                  FN_MAX_CALLS_CATCHUP if FAST_MODE else FN_MAX_CALLS_CATCHUP_MAIN)
-    nb_max = NB_MAX_CALLS_KEY if key else min(int(NB_MAX_CALLS_FREE * mult), NB_MAX_CALLS_CATCHUP, nb_left)
+    # V5.11: chia đều 300 lượt NearBlocks/ngày cho các lần chạy còn lại trong ngày (không đốt hết từ sáng)
+    runs_left = max(1, int((24 - now.hour - now.minute / 60) * (2 if FAST_MODE else 0.5)) + 1)
+    nb_fair = max(2, nb_left // runs_left) if nb_left else 0
+    nb_max = NB_MAX_CALLS_KEY if key else min(int(NB_MAX_CALLS_FREE * mult), NB_MAX_CALLS_CATCHUP, nb_left, nb_fair)
     deadline = time.time() + (SCAN_TIME_BUDGET_S if FAST_MODE else SCAN_TIME_BUDGET_MAIN_S)
     sources = [
         {"name": "fastnear", "max": fn_max,
-         "pause": FN_PAUSE_KEY if fn_key else FN_PAUSE_FREE, "used": 0, "next": 0.0, "dead": False, "ok": 0},
+         "pause": FN_PAUSE_KEY if fn_key else FN_PAUSE_FREE, "used": 0, "next": 0.0, "dead": False, "ok": 0, "strikes": 0},
         {"name": "nearblocks", "max": nb_max,
-         "pause": NB_PAUSE_KEY if key else NB_PAUSE_FREE, "used": 0, "next": 0.0, "dead": False, "ok": 0},
+         "pause": NB_PAUSE_KEY if key else NB_PAUSE_FREE, "used": 0, "next": 0.0, "dead": False, "ok": 0, "strikes": 0},
     ]
     stats = {"time_utc": now.strftime("%Y-%m-%d %H:%M"), "candidates": len(candidates), "idle_skipped": idle,
              "to_scan": len(targets), "scanned": 0, "deferred": 0, "exchange_skipped": ex_skip,
@@ -742,14 +817,23 @@ def update_big_transfers(data, watch, key="", fn_key=""):
                     rows = nb_rows(acct, key)
                 src["next"] = time.time() + src["pause"]
                 src["ok"] += 1
+                src["strikes"] = 0
                 return rows, src["name"]
             except Exception as e:
                 src["next"] = time.time() + src["pause"]
                 msg = str(e)
                 errs.append(f"{src['name']} {acct[:14]}: {msg[:50]}")
                 if "429" in msg or "Too Many" in msg:
-                    src["dead"] = True
+                    # V5.11: không bỏ nguồn ngay — nghỉ dần 20/45/90 giây, 3 lần liên tiếp mới tạm dừng nguồn này
                     stats["rate_limited"] = True
+                    stats["n429"] = stats.get("n429", 0) + 1
+                    if src["strikes"] < len(FN_429_BACKOFF):
+                        src["next"] = time.time() + FN_429_BACKOFF[src["strikes"]]
+                        src["used"] -= 1                 # lượt bị chặn không tính vào ngân sách
+                        tried.discard(src["name"])       # cho phép thử lại nguồn này sau khi nghỉ
+                    else:
+                        src["dead"] = True
+                    src["strikes"] += 1
 
     for i, acct in enumerate(queue):
         if time.time() > deadline:
@@ -770,7 +854,9 @@ def update_big_transfers(data, watch, key="", fn_key=""):
             stats["top"].append({"acct": _short_acct(acct), "label": (lab(acct) or "")[:40],
                                  "delta": None if d is None else round(d), "src": src_name})
         if fps.get(acct) is not None:
-            scan_fp[acct] = {"fp": fps[acct], "t": now.strftime("%Y-%m-%d %H:%M")}
+            old_e = scan_fp.get(acct) or {}
+            scan_fp[acct] = {"fp": fps[acct], "t": now.strftime("%Y-%m-%d %H:%M"),
+                             "chk": old_e.get("chk") or now_s, "chg": old_e.get("chg") or now_s}
         for t in rows:
             rid, amt = t.get("rid"), t["amount"]
             if not rid or rid in seen:
@@ -854,6 +940,8 @@ def update_big_transfers(data, watch, key="", fn_key=""):
     data["nb_day"] = nb_day
     stats["nb_calls_today"] = nb_day["n"]
     stats["fast"] = FAST_MODE
+    stats["fp_skipped"] = fp_skipped
+    stats["rpc"] = {"calls": _RPC["calls"], "429": _RPC["429"]}
     stats["hubs_scanned"] = [ _short_acct(a) for a in hub_t ]
     data["transfer_scan_stats"] = stats
     return n_new, errs
@@ -976,6 +1064,86 @@ def transfer_summary(data, days=7, now=None):
     return {"days": days, "count": len(tr), **s, "loop_in": loop_in, "loop_out": loop_out,
             "net_to_exchange_raw": raw, "net_to_exchange": real, "bridge_family": fam_bridge,
             "sell_pressure": real + s["bridge"]}
+
+
+# ----------------------------------------------------------------------------- V5.11: watchlist TỰ ĐỘNG
+AUTO_WATCH_MAX = 200            # tối đa 200 ví tự thêm
+AUTO_WATCH_IDLE_DAYS = 45       # ví tự thêm không hoạt động 45 ngày → bỏ (ví vẫn giữ nhiều NEAR thì giữ lại)
+AUTO_RULES = {                  # ngưỡng để app TỰ thêm ví vào danh sách theo dõi (không cần sửa near_watchlist.txt)
+    "move": 1_000_000,          # chuyển ví–ví ≥ 1 triệu NEAR (cả bên gửi lẫn bên nhận)
+    "bridge": 250_000,          # chuyển qua bridge ≥ 250k
+    "from_exchange": 500_000,   # rút khỏi sàn ≥ 500k (người mua lớn / OTC)
+    "to_exchange": 300_000,     # nạp sàn ≥ 300k
+    "unstake": 300_000,         # hủy stake ≥ 300k
+}
+
+
+def update_auto_watch(data, watch, now=None):
+    """Tự thêm ví có hoạt động lớn vào data['auto_watch'] → lần chạy sau app tự quét ví đó như cá voi.
+    Trả danh sách ví MỚI thêm trong lần chạy này."""
+    now = now or utc_now()
+    exch = {w["account"] for w in watch if w["type"] == "exchange"}
+    listed = {w["account"] for w in watch if not w.get("auto")}
+    protocol = ({w["account"] for w in watch if w["type"] in ("protocol", "validator")} | set(KNOWN_CONTRACTS)
+                | set(BRIDGE_ACCOUNTS))
+    auto = data.setdefault("auto_watch", {})
+    since = (now - timedelta(days=3)).strftime("%Y-%m-%d %H:%M")
+    now_s = now.strftime("%Y-%m-%d %H:%M")
+
+    def ok(a):
+        return (a and a not in exch and a not in protocol and not _is_pool(a) and not is_bridge(a)
+                and a not in ("wrap.near", "intents.near", "system"))
+
+    cands = {}
+
+    def add(a, reason, amt, t):
+        if not ok(a):
+            return
+        c = cands.setdefault(a, {"reason": reason, "amt": 0, "t": t})
+        if amt > c["amt"]:
+            c.update({"reason": reason, "amt": amt, "t": t})
+
+    for t in data.get("big_transfers") or []:
+        if t.get("time_utc", "") < since or t.get("loop"):
+            continue
+        k, amt, ts = t.get("kind"), t.get("amount", 0), t["time_utc"]
+        if k in ("wallet", "to_child") and amt >= AUTO_RULES["move"]:
+            add(t["from"], f"gửi {amt / 1e6:.2f}tr", amt, ts)
+            add(t["to"], f"nhận {amt / 1e6:.2f}tr", amt, ts)
+        elif k == "bridge" and amt >= AUTO_RULES["bridge"]:
+            add(t["from"], f"qua bridge {amt / 1e3:,.0f}k", amt, ts)
+        elif k == "from_exchange" and amt >= AUTO_RULES["from_exchange"]:
+            add(t["to"], f"rút sàn {amt / 1e3:,.0f}k", amt, ts)
+        elif k == "to_exchange" and amt >= AUTO_RULES["to_exchange"]:
+            add(t["from"], f"nạp sàn {amt / 1e3:,.0f}k", amt, ts)
+    for e in data.get("stake_events") or []:
+        if e.get("time_utc", "") >= since and e.get("kind") == "unstake" and e.get("amount", 0) >= AUTO_RULES["unstake"]:
+            add(e["account"], f"hủy stake {e['amount'] / 1e3:,.0f}k ở {e.get('pool', '').split('.')[0]}", e["amount"],
+                e["time_utc"])
+    new = []
+    for a, c in cands.items():
+        if a in listed:
+            continue
+        if a in auto:
+            auto[a]["last"] = max(auto[a].get("last", ""), c["t"])
+            continue
+        lab = child_label(data, a) or ""
+        auto[a] = {"label": f"Tự thêm: {c['reason']} ({c['t'][8:10]}/{c['t'][5:7]})" + (f" · {lab}" if lab else ""),
+                   "reason": c["reason"], "amount": round(c["amt"]), "first": c["t"], "last": c["t"], "added": now_s}
+        new.append(a)
+    # dọn: im lặng quá lâu (trừ ví còn số dư lớn trong ảnh chụp gần nhất)
+    cut = (now - timedelta(days=AUTO_WATCH_IDLE_DAYS)).strftime("%Y-%m-%d %H:%M")
+    snaps = data.get("whales") or {}
+    last_snap = snaps[sorted(snaps)[-1]] if snaps else {}
+    for a in [a for a, v in auto.items() if v.get("last", "") < cut]:
+        if ((last_snap.get(a) or {}).get("balance") or 0) < 100_000:
+            auto.pop(a, None)
+    if len(auto) > AUTO_WATCH_MAX:
+        keep = sorted(auto.items(), key=lambda kv: kv[1].get("last", ""), reverse=True)[:AUTO_WATCH_MAX]
+        data["auto_watch"] = dict(keep)
+    data["auto_watch_new"] = (data.get("auto_watch_new") or [])[-50:] + [
+        {"account": a, "label": data["auto_watch"][a]["label"], "added": now_s} for a in new if a in data["auto_watch"]]
+    return new
 
 
 def fetch_defillama():
@@ -1904,6 +2072,10 @@ def run_near_update():
     listed = {w["account"] for w in watch}
     watch += [{"account": a, "label": f"Validator — {a}", "type": "validator"}
               for a in top_validators if a not in listed]
+    # V5.11 — ví app TỰ thêm (hoạt động lớn) → theo dõi như cá voi
+    listed = {w["account"] for w in watch}
+    watch += [{"account": a, "label": v.get("label") or f"Tự thêm — {a}", "type": "whale", "auto": True}
+              for a, v in (data.get("auto_watch") or {}).items() if a not in listed]
     # Ví con của cá voi (tự phát hiện) → chụp số dư như cá voi để chuyển nội bộ "nhà cá voi" triệt tiêu nhau
     listed = {w["account"] for w in watch}
     watch += [{"account": a, "label": child_label(data, a) or f"Ví con — {a}", "type": "whale"}
@@ -1955,6 +2127,10 @@ def run_near_update():
         reclassify_bridges(data)                    # V5.9.2: lệnh cũ vào bridge-mng → 'bridge'
     except Exception as e:
         errors["bridge"] = str(e)[:200]
+    try:
+        done["ví tự thêm"] = len(update_auto_watch(data, watch))   # V5.11
+    except Exception as e:
+        errors["ví tự thêm"] = str(e)[:200]
     try:
         new_alerts = build_sell_alerts(data, watch)
         done["cảnh báo bán"] = len(new_alerts)
@@ -2053,6 +2229,12 @@ def write_near_report(data):
         "big_transfers_7d": transfer_summary(data, 7) if data.get("transfers_last_utc") else None,
         "big_transfers_recent": (data.get("big_transfers") or [])[-8:],
         "whale_children_7d": children_summary(data, 7) if data.get("transfers_last_utc") else None,
+        "auto_watch_count": len(data.get("auto_watch") or {}),
+        "auto_watch_new_7d": [x for x in (data.get("auto_watch_new") or [])
+                              if x.get("added", "") >= (utc_now() - timedelta(days=7)).strftime("%Y-%m-%d %H:%M")],
+        "scan_health": {k: (data.get("transfer_scan_stats") or {}).get(k) for k in
+                        ("time_utc", "candidates", "scanned", "deferred", "rate_limited", "n429", "fp_skipped", "rpc",
+                         "nb_calls_today")},
         "whale_children": [{"account": a, **{k: c.get(k) for k in ("root", "root_label", "parent", "depth", "first",
                                                                     "last", "received", "n")}}
                            for a, c in list((data.get("children") or {}).items())[:20]],
@@ -2209,6 +2391,16 @@ def build_sell_alerts(data, watch, now=None):
                 {"time_utc": e["time_utc"], "from": e["account"], "to": e.get("pool")}, e["amount"],
                 f"Mở khóa dự kiến {_vn(eta)} (giờ VN)" if eta else "")
 
+    # V5.11 — báo ví mới được app tự thêm vào theo dõi (gộp 1 tin)
+    fresh = [x for x in (data.get("auto_watch_new") or []) if f"auto|{x['account']}" not in sent
+             and x.get("added", "") >= since]
+    if fresh:
+        for x in fresh:
+            sent.add(f"auto|{x['account']}")
+        out.append({"key": f"auto|{now:%Y%m%d%H%M}", "level": "🟡", "title": f"App tự thêm {len(fresh)} ví mới vào theo dõi",
+                    "time_utc": now.strftime("%Y-%m-%d %H:%M"), "amount": 0, "from": None, "to": None,
+                    "from_label": None, "to_label": None, "tx": None,
+                    "extra": " · ".join(f"{_short_acct(x['account'])}: {x['label'].replace('Tự thêm: ', '')}" for x in fresh[:6])})
     data["alerts_sent"] = list(sent)[-800:]
     hist = (data.get("sell_alerts") or []) + out
     data["sell_alerts"] = hist[-ALERT_KEEP:]
@@ -3009,6 +3201,22 @@ def tab_flows(data):
         "(nếu ví đó gom về sàn sẽ hiện 'Nạp lên sàn'). Chuyển lên sàn không chắc chắn là bán; chỉ là tín hiệu.")
     tab_sell_alerts(data)
     tab_children(data)
+    tab_auto_watch(data)
+
+
+def tab_auto_watch(data):
+    auto = data.get("auto_watch") or {}
+    ui.section("Ví app tự thêm vào theo dõi",
+               "Ví có hoạt động lớn (chuyển ≥ 1tr, nạp sàn ≥ 300k, rút sàn ≥ 500k, qua bridge ≥ 250k, hủy stake ≥ 300k) "
+               "được app tự quét — không cần sửa near_watchlist.txt.")
+    if not auto:
+        cap("Chưa có ví nào được tự thêm.")
+        return
+    rows = [{"Ví": _short(a), "Lý do": v.get("reason"), "Số NEAR": f"{v.get('amount', 0):,.0f}",
+             "Thêm lúc": _vn(v.get("added")), "Hoạt động gần nhất": _vn(v.get("last"))}
+            for a, v in sorted(auto.items(), key=lambda kv: kv[1].get("added", ""), reverse=True)]
+    show_df(pd.DataFrame(rows))
+    cap(f"{len(auto)} ví · tự bỏ khi im lặng {AUTO_WATCH_IDLE_DAYS} ngày (trừ ví còn ≥ 100k NEAR).")
 
 
 def tab_sell_alerts(data):

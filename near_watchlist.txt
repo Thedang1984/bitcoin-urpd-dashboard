@@ -276,3 +276,17 @@ ce1de6af97b11c7fa4fff33a62ac1fe29d122a556d483b6d6de6a7415b81b6b9 | Nạp 446k l�
 1244d552459d7230bdaf267c1d09a296282dc85251958434e670d9b9d561fac7 | Cụm quỹ NEAR — đường bridge (3d9ccff5 → bridge-mng) | whale
 # • f851f046… nạp 379.988 vào 3d9ccff5 (03/12 19:48 VN).
 f851f046f7f1d51b4909706987e6d99912979a65c63235f87e22f20100ec5020 | Nguồn 380k nạp vào cụm 3d9ccff5 (03/12) | whale
+# --- Thêm 12/12 ---
+# • 27ddc838… ví ~29tr NEAR của cụm 3d9ccff5: gửi 28tr vào 3d9ccff5 (03/12) rồi nhận lại 22,47tr; chuyền 2–4tr/ngày qua lại để cấp hàng cho đường bán nhỏ giọt.
+27ddc83845172d5ee380af7ba6bcc524145892ff0b91a6078e9ae6d26655e56a | Cụm quỹ NEAR — ví lớn ~29tr chuyền với 3d9ccff5 (03/12) | whale
+# • 627ae288… gửi 2,12tr → ac79b2cd → bf442596 → 1ee16314 → 3d9ccff5 (09/12) — nguồn cấp hàng mới cho cụm.
+627ae288edf7ed3a7a2df2bfb1e0ffdf8974f8d241f4602222a5db28a78fad72 | Nguồn 2,12tr cấp cho cụm 3d9ccff5 (09/12) | whale
+ac79b2cdc19e17428057d600bf11892d6b47cb709d6b383a03ec1bf637741958 | Ví trung chuyển 3,12tr vào cụm (09/12) | whale
+1ee16314cf1b81c6415701fd7d76eef6ba3085fad07dce40d126cfb4619bbd7e | Ví trung chuyển 1,8tr vào 3d9ccff5 (09/12) | whale
+# • 443bc51b… gửi 1,5tr cho 91c122a0 (10/12); 91c122a0 nhận dồn từ nhiều ví rồi chuyển tiếp nhỏ.
+443bc51bed235829dcb9f29e4ab595a8e4375437f1faa444b78ae19b935e5040 | Gửi 1,5tr cho 91c122a0 (10/12) | whale
+91c122a00982c51255ac646e5dc8a47f5a21990e9c4f6bd3d0b74c434d5c9ff1 | Ví gom ~2tr (nhận 1,5tr 10/12) | whale
+# • c1ae6262 → 0374bea6 1,34tr (11/12) — ví con cụm quỹ.
+0374bea6a9be6e9ce2cd9650d637e5a37aea4ff4fdf69f2ab6769c4c7fd1df07 | Ví con cụm quỹ — nhận 1,34tr (11/12) | whale
+# • 27c7830b… chuyển 526k NEAR qua bridge-mng (07 & 09/12).
+27c7830beeb33c62a0e00139357276fc7be6e1573df0a9fe620fe4e6d890d21e | Chuyển 526k qua bridge (07–09/12) | whale
