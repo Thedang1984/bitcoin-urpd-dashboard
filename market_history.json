@@ -1,5 +1,5 @@
 {
- "updated_at_utc": "2026-12-12 15:56",
+ "updated_at_utc": "2026-12-12 16:17",
  "daily": {
   "2025-10-03": {
    "stables_total": 298069179501.0,
@@ -3741,7 +3741,7 @@
    "taker_buy": 4885193.74
   },
   "2026-11-09": {
-   "funding_apr": 8.3570854681668,
+   "funding_apr": 6.1857353375877,
    "price": 75361.9,
    "stables_total": 289961979501.0,
    "usdt": 176802046623.0,
@@ -4084,8 +4084,8 @@
    "stables_total": 280394496613.0,
    "usdt": 173458614259.0,
    "usdc": 69367165143.0,
-   "cb_premium_pct": -0.019823419427997813,
-   "cb_premium_hours": 20,
+   "cb_premium_pct": -0.020020371303178974,
+   "cb_premium_hours": 19,
    "oi_usd": 2831421141.5683,
    "perp_volume_usd": 7251480915.1536,
    "long_short_ratio": 2.11,
@@ -4262,29 +4262,32 @@
    "usdc": 69603232582.0,
    "cb_premium_pct": -0.0012002204250687505,
    "cb_premium_hours": 24,
-   "taker_sell": 4536459.05,
-   "taker_buy": 4634499.18,
+   "taker_sell": 4543270.7700000005,
+   "taker_buy": 4640835.02,
    "oi_usd": 2300680164.1856,
    "perp_volume_usd": 4615751894.4776,
-   "long_short_ratio": 2.22
+   "long_short_ratio": 2.21
   },
   "2026-12-12": {
-   "funding_apr": -4.00138977058395,
-   "price": 48115.5,
+   "funding_apr": -2.4282638375926,
+   "price": 48194.4,
    "fng": 7.0,
    "fng_class": "Extreme Fear",
-   "stables_total": 280849517374.22,
+   "stables_total": 280853940767.05,
    "usdt": 172210308073.54,
-   "usdc": 69701788730.63,
-   "cb_premium_pct": 0.0010269674838588039,
-   "cb_premium_hours": 16
+   "usdc": 69703530993.29,
+   "cb_premium_pct": 0.0019903912781380744,
+   "cb_premium_hours": 17,
+   "long_short_ratio": 2.2,
+   "taker_sell": 45691.31,
+   "taker_buy": 48658.119999999995
   }
  },
  "now": {
   "hl_funding_apr": 10.950000000000001,
-  "hl_oi_usd": 2200184647.60044,
-  "cb_premium_now": -0.023388129271373348,
-  "cb_premium_hour_utc": "2026-12-12 15:00"
+  "hl_oi_usd": 2203268580.9110003,
+  "cb_premium_now": -0.003816681488233442,
+  "cb_premium_hour_utc": "2026-12-12 16:00"
  },
  "errors": []
 }
