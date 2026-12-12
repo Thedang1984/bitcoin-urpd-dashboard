@@ -1,5 +1,5 @@
 {
- "updated_at_utc": "2026-12-12 18:17",
+ "updated_at_utc": "2026-12-12 20:19",
  "daily": {
   "2025-10-03": {
    "stables_total": 298069179501.0,
@@ -4084,8 +4084,8 @@
    "stables_total": 280394496613.0,
    "usdt": 173458614259.0,
    "usdc": 69367165143.0,
-   "cb_premium_pct": -0.019580552625945092,
-   "cb_premium_hours": 17,
+   "cb_premium_pct": -0.019824088260522732,
+   "cb_premium_hours": 15,
    "oi_usd": 2831421141.5683,
    "perp_volume_usd": 7251480915.1536,
    "long_short_ratio": 2.11,
@@ -4270,26 +4270,26 @@
   },
   "2026-12-12": {
    "funding_apr": -2.4282638375926,
-   "price": 47760.5,
+   "price": 47804.3,
    "fng": 7.0,
    "fng_class": "Extreme Fear",
-   "stables_total": 280851420241.76,
-   "usdt": 172210308073.54,
-   "usdc": 69702834770.02,
-   "cb_premium_pct": 0.013146079897225814,
-   "cb_premium_hours": 19,
-   "long_short_ratio": 2.02,
-   "taker_sell": 509266.02,
-   "taker_buy": 420941.33999999997,
-   "oi_usd": 2312998797.5712,
-   "perp_volume_usd": 438395130.4023
+   "stables_total": 280845860195.9,
+   "usdt": 172203416215.29,
+   "usdc": 69704227188.68,
+   "cb_premium_pct": 0.0004020754905829728,
+   "cb_premium_hours": 21,
+   "long_short_ratio": 1.96,
+   "taker_sell": 761478.04,
+   "taker_buy": 672593.61,
+   "oi_usd": 2299693283.3426,
+   "perp_volume_usd": 716122429.2737
   }
  },
  "now": {
-  "hl_funding_apr": 1.5477168,
-  "hl_oi_usd": 2162681951.0521,
-  "cb_premium_now": 0.20733385452493813,
-  "cb_premium_hour_utc": "2026-12-12 18:00"
+  "hl_funding_apr": 7.513802399999999,
+  "hl_oi_usd": 2165953539.577514,
+  "cb_premium_now": -0.0498623644060503,
+  "cb_premium_hour_utc": "2026-12-12 20:00"
  },
  "errors": []
 }
