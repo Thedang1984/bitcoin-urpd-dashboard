@@ -1,58 +1,65 @@
 {
  "fatal": [],
- "last_run_utc": "2026-12-12 22:19",
+ "last_run_utc": "2026-12-13 00:20",
  "market": {
-  "total_mcap": 1771491392077.329,
-  "total_mcap_change_24h": -0.9160768243382454,
-  "btc_mcap": 966102294098.8092,
-  "btc_change_24h": 2.9953130248089823,
-  "usdt_usdc": 241592243590.22107,
-  "adjusted_btc_dom": 63.14810326250405,
-  "alt_ex_stables": 563796854388.2988,
-  "alt_change_24h": -7.322446376173664,
-  "fetched_at_utc": "2026-12-12 22:19"
+  "total_mcap": 1761439806065.8706,
+  "total_mcap_change_24h": -1.8170143042925475,
+  "btc_mcap": 959099761265.9529,
+  "btc_change_24h": 1.075493149461653,
+  "usdt_usdc": 241593975826.64673,
+  "adjusted_btc_dom": 63.1050690921059,
+  "alt_ex_stables": 560746068973.271,
+  "alt_change_24h": -7.100659226259176,
+  "fetched_at_utc": "2026-12-13 00:20"
  },
  "telegram": {
   "sth_state": "below",
   "loss_state": "above",
-  "last_daily": "2026-12-12"
+  "last_daily": "2026-12-13"
  },
  "hodl": {
-  "days": 5855,
-  "last": "2026-12-12",
+  "days": 5856,
+  "last": "2026-12-13",
   "errors": []
  },
  "urpd": {
-  "latest_date": "2026-12-12",
+  "latest_date": "2026-12-13",
   "changed": [
-   "2026-12-12"
+   "2026-12-12",
+   "2026-12-13"
   ],
   "errors": []
  },
  "research": {
-  "updated": {},
+  "updated": {
+   "supply_in_loss": 1,
+   "supply_in_loss_percent": 1,
+   "sth_realized_price": 1,
+   "lth_realized_price": 1
+  },
   "errors": []
  },
  "realized": {
-  "updated": {},
+  "updated": {
+   "realized_profit": 1,
+   "realized_loss": 1,
+   "btc_price": 1
+  },
   "errors": [],
-  "pending": [
-   "realized_profit",
-   "realized_loss"
-  ]
+  "pending": []
  },
  "onchain": {
-  "updated": {},
+  "updated": {
+   "mvrv": 1,
+   "nupl": 1,
+   "sopr": 1
+  },
   "errors": [],
-  "pending": [
-   "mvrv",
-   "nupl",
-   "sopr"
-  ],
+  "pending": [],
   "mvrv_estimate": {
-   "k": 1.0047,
+   "k": 1.005,
    "calib_days": 30,
-   "bg_last": "2026-12-05",
+   "bg_last": "2026-12-06",
    "est_days": 7
   }
  },
@@ -61,11 +68,11 @@
   "source": "SoSoValue",
   "latest": "2026-12-11",
   "sessions": 509,
-  "skipped": "đã lấy 2.0 giờ trước"
+  "skipped": "đã lấy 4.0 giờ trước"
  },
  "market_extra": {
   "done": {
-   "phái sinh": 180,
+   "phái sinh": 181,
    "stablecoin": 400,
    "coinbase premium": 13,
    "sợ hãi & tham lam": 400
