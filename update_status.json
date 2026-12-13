@@ -1,16 +1,16 @@
 {
  "fatal": [],
- "last_run_utc": "2026-12-13 15:57",
+ "last_run_utc": "2026-12-13 16:18",
  "market": {
-  "total_mcap": 1739134913175.8904,
-  "total_mcap_change_24h": -4.438214365822837,
-  "btc_mcap": 961343429506.8999,
-  "btc_change_24h": -0.649720648193157,
-  "usdt_usdc": 241508412443.96332,
-  "adjusted_btc_dom": 64.19113370637255,
-  "alt_ex_stables": 536283071225.0271,
-  "alt_change_24h": -12.189025390207252,
-  "fetched_at_utc": "2026-12-13 15:56"
+  "total_mcap": 1738353911419.4578,
+  "total_mcap_change_24h": -4.657751388003028,
+  "btc_mcap": 962742248389.7562,
+  "btc_change_24h": -0.7190463861708435,
+  "usdt_usdc": 241506164432.55927,
+  "adjusted_btc_dom": 64.3179809254296,
+  "alt_ex_stables": 534105498597.1423,
+  "alt_change_24h": -12.727217121455837,
+  "fetched_at_utc": "2026-12-13 16:17"
  },
  "telegram": {
   "sth_state": "below",
@@ -61,11 +61,11 @@
   "source": "SoSoValue",
   "latest": "2026-12-11",
   "sessions": 508,
-  "skipped": "đã lấy 5.6 giờ trước"
+  "skipped": "đã lấy 6.0 giờ trước"
  },
  "market_extra": {
   "done": {
-   "phái sinh": 181,
+   "phái sinh": 180,
    "stablecoin": 400,
    "coinbase premium": 13,
    "sợ hãi & tham lam": 400
