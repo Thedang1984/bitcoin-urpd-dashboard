@@ -1,16 +1,16 @@
 {
  "fatal": [],
- "last_run_utc": "2026-12-14 00:18",
+ "last_run_utc": "2026-12-14 02:18",
  "market": {
-  "total_mcap": 1737232620138.8909,
-  "total_mcap_change_24h": -4.095545816353859,
-  "btc_mcap": 961343071059.7179,
-  "btc_change_24h": 0.09661967590702068,
-  "usdt_usdc": 241507648085.8714,
-  "adjusted_btc_dom": 64.27271651018746,
-  "alt_ex_stables": 534381900993.3016,
-  "alt_change_24h": -12.320504860707238,
-  "fetched_at_utc": "2026-12-14 00:18"
+  "total_mcap": 1725197180579.7063,
+  "total_mcap_change_24h": -5.159073649231343,
+  "btc_mcap": 953794549159.981,
+  "btc_change_24h": -1.046929900598139,
+  "usdt_usdc": 241494633497.30457,
+  "adjusted_btc_dom": 64.28475512396685,
+  "alt_ex_stables": 529907997922.4207,
+  "alt_change_24h": -13.64150270583455,
+  "fetched_at_utc": "2026-12-14 02:17"
  },
  "telegram": {
   "sth_state": "below",
@@ -25,37 +25,35 @@
  "urpd": {
   "latest_date": "2026-12-14",
   "changed": [
-   "2026-12-13",
    "2026-12-14"
   ],
   "errors": []
  },
  "research": {
-  "updated": {},
-  "errors": [
-   "Không đọc được time-series.",
-   "Không đọc được time-series.",
-   "Không đọc được time-series.",
-   "Không đọc được time-series."
-  ]
+  "updated": {
+   "supply_in_loss": 1,
+   "supply_in_loss_percent": 1,
+   "sth_realized_price": 1,
+   "lth_realized_price": 1
+  },
+  "errors": []
  },
  "realized": {
-  "updated": {
-   "realized_profit": 1,
-   "realized_loss": 1,
-   "btc_price": 1
-  },
+  "updated": {},
   "errors": [],
-  "pending": []
+  "pending": [
+   "realized_profit",
+   "realized_loss"
+  ]
  },
  "onchain": {
-  "updated": {
-   "mvrv": 1,
-   "nupl": 1,
-   "sopr": 1
-  },
+  "updated": {},
   "errors": [],
-  "pending": [],
+  "pending": [
+   "mvrv",
+   "nupl",
+   "sopr"
+  ],
   "mvrv_estimate": {
    "k": 1.005,
    "calib_days": 30,
@@ -68,14 +66,7 @@
   "source": "SoSoValue",
   "latest": "2026-12-11",
   "sessions": 507,
-  "notes": [],
-  "alts": {
-   "NEAR": "47 phiên",
-   "LINK": "48 phiên",
-   "ETH": "48 phiên",
-   "SOL": "48 phiên",
-   "XRP": "48 phiên"
-  }
+  "skipped": "đã lấy 2.0 giờ trước"
  },
  "market_extra": {
   "done": {
