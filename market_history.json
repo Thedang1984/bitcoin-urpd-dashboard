@@ -1,5 +1,5 @@
 {
- "updated_at_utc": "2026-12-14 14:24",
+ "updated_at_utc": "2026-12-14 16:17",
  "daily": {
   "2025-10-03": {
    "stables_total": 298069179501.0,
@@ -3773,7 +3773,7 @@
    "taker_buy": 3524298.0
   },
   "2026-11-11": {
-   "funding_apr": 7.669570687986599,
+   "funding_apr": 5.0705739036678,
    "price": 74018.6,
    "stables_total": 288200080992.0,
    "usdt": 175746409974.0,
@@ -4114,8 +4114,8 @@
    "stables_total": 280593426573.0,
    "usdt": 173160774372.0,
    "usdc": 68814768837.0,
-   "cb_premium_pct": -0.0054022546053916504,
-   "cb_premium_hours": 21,
+   "cb_premium_pct": -0.004767394356587994,
+   "cb_premium_hours": 19,
    "fng": 12.0,
    "fng_class": "Extreme Fear",
    "oi_usd": 2923853506.1638,
@@ -4294,29 +4294,31 @@
    "usdc": 69734973684.0,
    "cb_premium_pct": 0.006066572971021496,
    "cb_premium_hours": 24,
-   "oi_usd": 2251952714.1927,
-   "perp_volume_usd": 4708303613.6516,
-   "taker_sell": 4717823.92,
-   "taker_buy": 4598529.27,
-   "long_short_ratio": 2.25
+   "oi_usd": 2238153282.8932,
+   "perp_volume_usd": 5542139012.588,
+   "taker_sell": 5570737.76,
+   "taker_buy": 5427109.35,
+   "long_short_ratio": 2.29
   },
   "2026-12-14": {
-   "funding_apr": -2.648844699821775,
-   "price": 46883.2,
+   "funding_apr": -1.30563923766795,
+   "price": 47169.8,
    "fng": 6.0,
    "fng_class": "Extreme Fear",
-   "stables_total": 281083537130.32,
-   "usdt": 172297488946.57,
-   "usdc": 69660419525.5,
-   "cb_premium_pct": -0.002847669896079245,
-   "cb_premium_hours": 15
+   "stables_total": 281095244035.13,
+   "usdt": 172307833933.95,
+   "usdc": 69659705781.42,
+   "cb_premium_pct": -0.006304156698262975,
+   "cb_premium_hours": 17,
+   "taker_sell": 63380.200000000004,
+   "taker_buy": 93449.09
   }
  },
  "now": {
-  "hl_funding_apr": 10.950000000000001,
-  "hl_oi_usd": 2130780869.79372,
-  "cb_premium_now": -0.06519625842573706,
-  "cb_premium_hour_utc": "2026-12-14 14:00"
+  "hl_funding_apr": 6.438862800000001,
+  "hl_oi_usd": 2139393370.6378198,
+  "cb_premium_now": -0.13324453885640297,
+  "cb_premium_hour_utc": "2026-12-14 16:00"
  },
  "errors": []
 }
