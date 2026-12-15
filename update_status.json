@@ -1,16 +1,16 @@
 {
  "fatal": [],
- "last_run_utc": "2026-12-15 05:14",
+ "last_run_utc": "2026-12-15 06:18",
  "market": {
-  "total_mcap": 1681743372965.0005,
-  "total_mcap_change_24h": -5.452511061548469,
-  "btc_mcap": 900234807841.9747,
-  "btc_change_24h": -5.333101167561645,
-  "usdt_usdc": 241372240582.56802,
-  "adjusted_btc_dom": 62.50019787281836,
-  "alt_ex_stables": 540136324540.45776,
-  "alt_change_24h": -7.883552617190026,
-  "fetched_at_utc": "2026-12-15 05:14"
+  "total_mcap": 1671890116700.6384,
+  "total_mcap_change_24h": -6.360249331751756,
+  "btc_mcap": 892301417850.9924,
+  "btc_change_24h": -6.8139204689903226,
+  "usdt_usdc": 241328239088.8369,
+  "adjusted_btc_dom": 62.374192393593766,
+  "alt_ex_stables": 538260459760.8091,
+  "alt_change_24h": -8.22583125580042,
+  "fetched_at_utc": "2026-12-15 06:17"
  },
  "telegram": {
   "sth_state": "below",
@@ -67,7 +67,7 @@
   "done": {
    "phái sinh": 181,
    "stablecoin": 400,
-   "coinbase premium": 14,
+   "coinbase premium": 13,
    "sợ hãi & tham lam": 400
   },
   "errors": []
