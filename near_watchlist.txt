@@ -290,3 +290,8 @@ ac79b2cdc19e17428057d600bf11892d6b47cb709d6b383a03ec1bf637741958 | Ví trung chu
 0374bea6a9be6e9ce2cd9650d637e5a37aea4ff4fdf69f2ab6769c4c7fd1df07 | Ví con cụm quỹ — nhận 1,34tr (11/12) | whale
 # • 27c7830b… chuyển 526k NEAR qua bridge-mng (07 & 09/12).
 27c7830beeb33c62a0e00139357276fc7be6e1573df0a9fe620fe4e6d890d21e | Chuyển 526k qua bridge (07–09/12) | whale
+# --- Thêm 15/12 ---
+# • 89eb4351… rút 1,42tr NEAR khỏi Binance (8 lệnh, 12–13/12) rồi chuyển sang 9b3c7412 (ví app tự thêm, rút Binance 2,26tr) → cùng nhóm bên mua rút sàn.
+89eb4351057bd215e27d81288e8e048d2c71bdd45b4e23dd7b438b050ef8670f | Nhóm rút Binance — ví rút 1,42tr (12–13/12) | whale
+# • 311e4fe9… gửi 2,12tr cho 627ae288 (09/12) → nguồn trên cùng cấp hàng cho cụm 3d9ccff5.
+311e4fe93befe35a46baf87d7e0bca1bbd127037bd854b96bc645b7c18f0a94d | Nguồn gốc 2,12tr cấp cho cụm 3d9ccff5 (09/12) | whale
