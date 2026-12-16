@@ -1,16 +1,16 @@
 {
  "fatal": [],
- "last_run_utc": "2026-12-16 00:25",
+ "last_run_utc": "2026-12-16 02:28",
  "market": {
-  "total_mcap": 1671426911576.5225,
-  "total_mcap_change_24h": -4.7503257530688225,
-  "btc_mcap": 891649615676.842,
-  "btc_change_24h": -2.886284990161935,
-  "usdt_usdc": 240700428451.18323,
-  "adjusted_btc_dom": 62.32145879686837,
-  "alt_ex_stables": 539076867448.4972,
-  "alt_change_24h": -9.526963334449068,
-  "fetched_at_utc": "2026-12-16 00:24"
+  "total_mcap": 1681721984585.522,
+  "total_mcap_change_24h": -3.9389291264695667,
+  "btc_mcap": 898481856850.6051,
+  "btc_change_24h": -2.1206483080235747,
+  "usdt_usdc": 240695123132.30835,
+  "adjusted_btc_dom": 62.35011163806655,
+  "alt_ex_stables": 542545004602.6085,
+  "alt_change_24h": -8.347377330122253,
+  "fetched_at_utc": "2026-12-16 02:28"
  },
  "telegram": {
   "sth_state": "below",
@@ -25,37 +25,30 @@
  "urpd": {
   "latest_date": "2026-12-16",
   "changed": [
-   "2026-12-15",
    "2026-12-16"
   ],
   "errors": []
  },
  "research": {
-  "updated": {
-   "supply_in_loss": 1,
-   "supply_in_loss_percent": 1,
-   "sth_realized_price": 1,
-   "lth_realized_price": 1
-  },
+  "updated": {},
   "errors": []
  },
  "realized": {
-  "updated": {
-   "realized_profit": 1,
-   "realized_loss": 1,
-   "btc_price": 1
-  },
+  "updated": {},
   "errors": [],
-  "pending": []
+  "pending": [
+   "realized_profit",
+   "realized_loss"
+  ]
  },
  "onchain": {
-  "updated": {
-   "mvrv": 1,
-   "nupl": 1,
-   "sopr": 1
-  },
+  "updated": {},
   "errors": [],
-  "pending": [],
+  "pending": [
+   "mvrv",
+   "nupl",
+   "sopr"
+  ],
   "mvrv_estimate": {
    "k": 1.0051,
    "calib_days": 30,
@@ -68,14 +61,7 @@
   "source": "SoSoValue",
   "latest": "2026-12-14",
   "sessions": 508,
-  "notes": [],
-  "alts": {
-   "NEAR": "48 phiên",
-   "LINK": "49 phiên",
-   "ETH": "49 phiên",
-   "SOL": "49 phiên",
-   "XRP": "49 phiên"
-  }
+  "skipped": "SoSoValue chưa có phiên 15/12"
  },
  "market_extra": {
   "done": {
