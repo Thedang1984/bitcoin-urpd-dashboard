@@ -1,5 +1,5 @@
 {
- "updated_at_utc": "2026-12-16 13:30",
+ "updated_at_utc": "2026-12-16 16:25",
  "daily": {
   "2025-10-03": {
    "stables_total": 298069179501.0,
@@ -3805,7 +3805,7 @@
    "taker_buy": 7490003.35
   },
   "2026-11-13": {
-   "funding_apr": -1.4251206101396996,
+   "funding_apr": 4.1796175649718,
    "price": 68311.1,
    "fng": 20.0,
    "fng_class": "Extreme Fear",
@@ -4148,8 +4148,8 @@
    "stables_total": 279508218317.0,
    "usdt": 172859629267.0,
    "usdc": 68477396669.0,
-   "cb_premium_pct": -0.01667786854358886,
-   "cb_premium_hours": 22,
+   "cb_premium_pct": -0.016774475542268238,
+   "cb_premium_hours": 19,
    "taker_sell": 29979732.25,
    "taker_buy": 28545133.61,
    "oi_usd": 2855808692.3538,
@@ -4326,29 +4326,31 @@
    "usdc": 69603114843.0,
    "cb_premium_pct": -0.003937516158772821,
    "cb_premium_hours": 24,
-   "oi_usd": 2154492067.0634,
-   "perp_volume_usd": 7000549742.3089,
-   "long_short_ratio": 2.63,
-   "taker_sell": 7577022.15,
-   "taker_buy": 7326367.8
+   "oi_usd": 2153370443.0051,
+   "perp_volume_usd": 9109723062.8547,
+   "long_short_ratio": 2.76,
+   "taker_sell": 9716931.29,
+   "taker_buy": 9439473.01
   },
   "2026-12-16": {
-   "funding_apr": 2.982734017144875,
-   "price": 43884.3,
+   "funding_apr": 4.29428668747105,
+   "price": 42792.3,
    "fng": 6.0,
    "fng_class": "Extreme Fear",
-   "stables_total": 280525477630.61,
-   "usdt": 172244241447.01,
-   "usdc": 69037872752.48,
-   "cb_premium_pct": -0.01160293037920487,
-   "cb_premium_hours": 14
+   "stables_total": 280513671779.65,
+   "usdt": 172263210887.21,
+   "usdc": 69038563950.28,
+   "cb_premium_pct": 0.009458271631792319,
+   "cb_premium_hours": 17,
+   "taker_sell": 213468.57,
+   "taker_buy": 248682.34
   }
  },
  "now": {
-  "hl_funding_apr": 8.724784800000002,
-  "hl_oi_usd": 1963376478.22176,
-  "cb_premium_now": -0.11398626382949084,
-  "cb_premium_hour_utc": "2026-12-16 13:00"
+  "hl_funding_apr": 8.6806344,
+  "hl_oi_usd": 1972162651.8702397,
+  "cb_premium_now": 0.2338924438320289,
+  "cb_premium_hour_utc": "2026-12-16 16:00"
  },
  "errors": []
 }
