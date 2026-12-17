@@ -1,16 +1,16 @@
 {
  "fatal": [],
- "last_run_utc": "2026-12-17 00:18",
+ "last_run_utc": "2026-12-17 02:18",
  "market": {
-  "total_mcap": 1665125344515.8608,
-  "total_mcap_change_24h": -3.426903173004249,
-  "btc_mcap": 884926188707.9977,
-  "btc_change_24h": -0.6327956481449674,
-  "usdt_usdc": 240697338267.30127,
-  "adjusted_btc_dom": 62.12502034683949,
-  "alt_ex_stables": 539501817540.5619,
-  "alt_change_24h": -9.017449616300555,
-  "fetched_at_utc": "2026-12-17 00:18"
+  "total_mcap": 1686764646821.2925,
+  "total_mcap_change_24h": -2.491245211552736,
+  "btc_mcap": 901660285800.7767,
+  "btc_change_24h": 0.46642688942156046,
+  "usdt_usdc": 240685447146.1879,
+  "adjusted_btc_dom": 62.35206799208203,
+  "alt_ex_stables": 544418913874.3279,
+  "alt_change_24h": -7.992399198461175,
+  "fetched_at_utc": "2026-12-17 02:18"
  },
  "telegram": {
   "sth_state": "below",
@@ -25,37 +25,30 @@
  "urpd": {
   "latest_date": "2026-12-17",
   "changed": [
-   "2026-12-16",
    "2026-12-17"
   ],
   "errors": []
  },
  "research": {
-  "updated": {
-   "supply_in_loss": 1,
-   "supply_in_loss_percent": 1,
-   "sth_realized_price": 1,
-   "lth_realized_price": 1
-  },
+  "updated": {},
   "errors": []
  },
  "realized": {
-  "updated": {
-   "realized_profit": 1,
-   "realized_loss": 1,
-   "btc_price": 1
-  },
+  "updated": {},
   "errors": [],
-  "pending": []
+  "pending": [
+   "realized_profit",
+   "realized_loss"
+  ]
  },
  "onchain": {
-  "updated": {
-   "mvrv": 1,
-   "nupl": 1,
-   "sopr": 1
-  },
+  "updated": {},
   "errors": [],
-  "pending": [],
+  "pending": [
+   "mvrv",
+   "nupl",
+   "sopr"
+  ],
   "mvrv_estimate": {
    "k": 1.0047,
    "calib_days": 30,
