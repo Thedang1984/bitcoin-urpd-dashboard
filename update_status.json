@@ -1,16 +1,16 @@
 {
  "fatal": [],
- "last_run_utc": "2026-12-17 02:24",
+ "last_run_utc": "2026-12-17 04:18",
  "market": {
-  "total_mcap": 1686764646821.2925,
-  "total_mcap_change_24h": -2.491245211552736,
-  "btc_mcap": 902640351234.3203,
-  "btc_change_24h": 0.351005408978933,
-  "usdt_usdc": 240679862314.72977,
-  "adjusted_btc_dom": 62.41960090481984,
-  "alt_ex_stables": 543444433272.24243,
-  "alt_change_24h": -7.845541099132802,
-  "fetched_at_utc": "2026-12-17 02:23"
+  "total_mcap": 1684460371302.4072,
+  "total_mcap_change_24h": -2.8349138090771095,
+  "btc_mcap": 904017790991.2057,
+  "btc_change_24h": -0.24581719604224098,
+  "usdt_usdc": 240690945444.8366,
+  "adjusted_btc_dom": 62.615108396151065,
+  "alt_ex_stables": 539751634866.3649,
+  "alt_change_24h": -8.000333753369349,
+  "fetched_at_utc": "2026-12-17 04:17"
  },
  "telegram": {
   "sth_state": "below",
