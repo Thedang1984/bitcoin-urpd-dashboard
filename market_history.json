@@ -1,5 +1,5 @@
 {
- "updated_at_utc": "2026-12-17 12:27",
+ "updated_at_utc": "2026-12-17 14:18",
  "daily": {
   "2025-10-03": {
    "stables_total": 298069179501.0,
@@ -4164,8 +4164,8 @@
    "stables_total": 278912248152.0,
    "usdt": 172379589617.0,
    "usdc": 68511398066.0,
-   "cb_premium_pct": -0.017819843331332862,
-   "cb_premium_hours": 23,
+   "cb_premium_pct": -0.014349688908158834,
+   "cb_premium_hours": 21,
    "oi_usd": 2229434512.7891,
    "perp_volume_usd": 30052824077.1296,
    "taker_sell": 12214994.31,
@@ -4342,29 +4342,29 @@
    "usdc": 69038893737.0,
    "cb_premium_pct": -0.006511170295774952,
    "cb_premium_hours": 24,
-   "taker_sell": 7630842.89,
-   "taker_buy": 8117728.58,
-   "oi_usd": 2253451739.9171,
-   "perp_volume_usd": 7494425585.3223,
-   "long_short_ratio": 2.27
+   "taker_sell": 8446001.59,
+   "taker_buy": 8795598.32,
+   "oi_usd": 2213291386.4165,
+   "perp_volume_usd": 8227494271.403,
+   "long_short_ratio": 2.06
   },
   "2026-12-17": {
    "funding_apr": 7.3494467562669765,
-   "price": 45806.3,
+   "price": 45399.2,
    "fng": 8.0,
    "fng_class": "Extreme Fear",
-   "stables_total": 279795645937.0,
-   "usdt": 171493134069.04,
-   "usdc": 69146555403.13,
-   "cb_premium_pct": -0.01037543295187528,
-   "cb_premium_hours": 13
+   "stables_total": 279797413044.14,
+   "usdt": 171505152650.17,
+   "usdc": 69149328882.88,
+   "cb_premium_pct": -0.001133865816507947,
+   "cb_premium_hours": 15
   }
  },
  "now": {
-  "hl_funding_apr": 10.950000000000001,
-  "hl_oi_usd": 2137732140.192,
-  "cb_premium_now": -0.12357719395708067,
-  "cb_premium_hour_utc": "2026-12-17 12:00"
+  "hl_funding_apr": -1.0760783999999999,
+  "hl_oi_usd": 2109728633.3368561,
+  "cb_premium_now": 0.014066857595507187,
+  "cb_premium_hour_utc": "2026-12-17 14:00"
  },
  "errors": []
 }
