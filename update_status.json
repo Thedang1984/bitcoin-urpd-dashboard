@@ -1,6 +1,6 @@
 {
  "fatal": [],
- "last_run_utc": "2026-12-17 22:18",
+ "last_run_utc": "2026-12-18 00:19",
  "market": {
   "total_mcap": 1726067232949.647,
   "total_mcap_change_24h": 1.2369885198061865,
@@ -15,7 +15,7 @@
  "telegram": {
   "sth_state": "below",
   "loss_state": "above",
-  "last_daily": "2026-12-17"
+  "last_daily": "2026-12-18"
  },
  "hodl": {
   "days": 5860,
@@ -27,33 +27,41 @@
   "changed": [
    "2026-12-17"
   ],
-  "errors": []
+  "errors": [
+   "2026-12-18: Bitview không lấy được 2026-12-18. 404: chưa có snapshot | {'agg': 'lin1000', 'weight': 'raw'} → HTTPError: 400 Client Error: Bad Request for url: https://bitview.space/api/urpd/all/2026-12-18?agg=lin1000&weight=raw | 404: chưa có snapshot"
+  ]
  },
  "research": {
   "updated": {},
-  "errors": []
- },
- "realized": {
-  "updated": {},
-  "errors": [],
-  "pending": [
-   "realized_profit",
-   "realized_loss"
+  "errors": [
+   "Không đọc được time-series.",
+   "Không đọc được time-series.",
+   "Không đọc được time-series.",
+   "Không đọc được time-series."
   ]
  },
- "onchain": {
-  "updated": {},
+ "realized": {
+  "updated": {
+   "realized_profit": 1,
+   "realized_loss": 1,
+   "btc_price": 1
+  },
   "errors": [],
-  "pending": [
-   "mvrv",
-   "nupl",
-   "sopr"
-  ],
+  "pending": []
+ },
+ "onchain": {
+  "updated": {
+   "mvrv": 1,
+   "nupl": 1,
+   "sopr": 1
+  },
+  "errors": [],
+  "pending": [],
   "mvrv_estimate": {
    "k": 1.0047,
    "calib_days": 30,
-   "bg_last": "2026-12-10",
-   "est_days": 7
+   "bg_last": "2026-12-11",
+   "est_days": 6
   }
  },
  "etf": {
@@ -61,11 +69,11 @@
   "source": "SoSoValue",
   "latest": "2026-12-16",
   "sessions": 509,
-  "skipped": "đã lấy 0.3 giờ trước"
+  "skipped": "SoSoValue chưa có phiên 17/12"
  },
  "market_extra": {
   "done": {
-   "phái sinh": 180,
+   "phái sinh": 181,
    "stablecoin": 400,
    "coinbase premium": 13,
    "sợ hãi & tham lam": 400

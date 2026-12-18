@@ -2841,8 +2841,9 @@
    "sopr": 0.9925
   },
   "2026-12-11": {
-   "mvrv_est": 0.9181,
-   "nupl_est": -0.0892
+   "mvrv": 0.9189,
+   "nupl": -0.0883,
+   "sopr": 0.9082
   },
   "2026-12-12": {
    "mvrv_est": 0.9346,
@@ -2865,22 +2866,22 @@
    "nupl_est": -0.1433
   },
   "2026-12-17": {
-   "mvrv_est": 0.9204,
-   "nupl_est": -0.0865
+   "mvrv_est": 0.9007,
+   "nupl_est": -0.1103
   }
  },
- "updated_at_utc": "2026-12-17 00:18",
+ "updated_at_utc": "2026-12-18 00:19",
  "last_attempt": {
-  "mvrv": "2026-12-17",
-  "nupl": "2026-12-17",
-  "sopr": "2026-12-17",
+  "mvrv": "2026-12-18",
+  "nupl": "2026-12-18",
+  "sopr": "2026-12-18",
   "sth_realized_price": "2026-12-12",
   "lth_realized_price": "2026-12-12"
  },
  "mvrv_estimate": {
   "k": 1.0047,
   "calib_days": 30,
-  "bg_last": "2026-12-10",
-  "est_days": 7
+  "bg_last": "2026-12-11",
+  "est_days": 6
  }
 }
