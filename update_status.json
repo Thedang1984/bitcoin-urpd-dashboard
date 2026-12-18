@@ -1,16 +1,16 @@
 {
  "fatal": [],
- "last_run_utc": "2026-12-18 00:19",
+ "last_run_utc": "2026-12-18 01:29",
  "market": {
-  "total_mcap": 1726067232949.647,
-  "total_mcap_change_24h": 1.2369885198061865,
-  "btc_mcap": 921907010086.5829,
-  "btc_change_24h": 4.043374811935732,
-  "usdt_usdc": 240787204919.9411,
-  "adjusted_btc_dom": 62.06957561460893,
-  "alt_ex_stables": 563373017943.123,
-  "alt_change_24h": -2.547635119541969,
-  "fetched_at_utc": "2026-12-17 22:18"
+  "total_mcap": 1710832708389.486,
+  "total_mcap_change_24h": -0.7198532901638898,
+  "btc_mcap": 912708661833.5637,
+  "btc_change_24h": 1.49648962157966,
+  "usdt_usdc": 240785048029.31305,
+  "adjusted_btc_dom": 62.08701162858509,
+  "alt_ex_stables": 557338998526.6094,
+  "alt_change_24h": -4.425956249957075,
+  "fetched_at_utc": "2026-12-18 01:29"
  },
  "telegram": {
   "sth_state": "below",
@@ -18,50 +18,47 @@
   "last_daily": "2026-12-18"
  },
  "hodl": {
-  "days": 5860,
-  "last": "2026-12-17",
+  "days": 5861,
+  "last": "2026-12-18",
   "errors": []
  },
  "urpd": {
-  "latest_date": "2026-12-17",
+  "latest_date": "2026-12-18",
   "changed": [
-   "2026-12-17"
+   "2026-12-18"
   ],
-  "errors": [
-   "2026-12-18: Bitview không lấy được 2026-12-18. 404: chưa có snapshot | {'agg': 'lin1000', 'weight': 'raw'} → HTTPError: 400 Client Error: Bad Request for url: https://bitview.space/api/urpd/all/2026-12-18?agg=lin1000&weight=raw | 404: chưa có snapshot"
-  ]
+  "errors": []
  },
  "research": {
-  "updated": {},
-  "errors": [
-   "Không đọc được time-series.",
-   "Không đọc được time-series.",
-   "Không đọc được time-series.",
-   "Không đọc được time-series."
-  ]
+  "updated": {
+   "supply_in_loss": 1,
+   "supply_in_loss_percent": 1,
+   "sth_realized_price": 1,
+   "lth_realized_price": 1
+  },
+  "errors": []
  },
  "realized": {
-  "updated": {
-   "realized_profit": 1,
-   "realized_loss": 1,
-   "btc_price": 1
-  },
+  "updated": {},
   "errors": [],
-  "pending": []
+  "pending": [
+   "realized_profit",
+   "realized_loss"
+  ]
  },
  "onchain": {
-  "updated": {
-   "mvrv": 1,
-   "nupl": 1,
-   "sopr": 1
-  },
+  "updated": {},
   "errors": [],
-  "pending": [],
+  "pending": [
+   "mvrv",
+   "nupl",
+   "sopr"
+  ],
   "mvrv_estimate": {
    "k": 1.0047,
    "calib_days": 30,
    "bg_last": "2026-12-11",
-   "est_days": 6
+   "est_days": 7
   }
  },
  "etf": {
@@ -74,7 +71,7 @@
  "market_extra": {
   "done": {
    "phái sinh": 181,
-   "stablecoin": 400,
+   "stablecoin": 401,
    "coinbase premium": 13,
    "sợ hãi & tham lam": 400
   },
