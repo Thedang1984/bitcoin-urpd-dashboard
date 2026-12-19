@@ -1,7 +1,7 @@
 {
- "generated_utc": "2026-12-19 14:17",
+ "generated_utc": "2026-12-19 14:24",
  "btc": {
-  "price_live": 47308,
+  "price_live": 47257,
   "urpd_latest_date": "2026-12-19",
   "urpd_close": 47265,
   "history_days": 365,
@@ -15,8 +15,8 @@
   "mvrv_date": "2026-12-19",
   "mvrv_is_estimate": true,
   "sopr_date": "2026-12-12",
-  "overhead_to_ath_btc": 10245036,
-  "overhead_struct_chg_1d": -347,
+  "overhead_to_ath_btc": 10277595,
+  "overhead_struct_chg_1d": 883,
   "realized_last": {
    "date": "2026-12-17",
    "profit": 514720478,
@@ -28,46 +28,46 @@
    {
     "range": "44000-47000",
     "btc": 1980333,
-    "dist_pct": -3.8
+    "dist_pct": -3.7
    },
    {
     "range": "41000-44000",
     "btc": 434147,
-    "dist_pct": -10.2
+    "dist_pct": -10.1
    },
    {
     "range": "37000-40000",
     "btc": 310500,
-    "dist_pct": -18.6
+    "dist_pct": -18.5
    }
   ],
   "resistances": [
    {
     "range": "48000-51000",
     "btc": 487035,
-    "dist_pct": 4.6
+    "dist_pct": 4.7
    },
    {
     "range": "56000-59000",
     "btc": 233192,
-    "dist_pct": 21.5
+    "dist_pct": 21.7
    },
    {
     "range": "59000-62000",
     "btc": 545273,
-    "dist_pct": 27.9
+    "dist_pct": 28.0
    }
   ],
   "signals": [
    {
     "name": "Giá so với giá vốn STH (holder < 155 ngày)",
     "light": "🔴",
-    "value": "-18.5% (STH $58,080)"
+    "value": "-18.6% (STH $58,080)"
    },
    {
     "name": "Giá so với giá vốn LTH (holder ≥ 155 ngày)",
     "light": "🟡",
-    "value": "+1.4% (LTH $46,674)"
+    "value": "+1.2% (LTH $46,674)"
    },
    {
     "name": "% cung đang lỗ — thay đổi 7 ngày",
@@ -77,12 +77,12 @@
    {
     "name": "Cung giá hiện tại → ATH (cấu trúc 7 ngày, cùng mốc giá)",
     "light": "🟢",
-    "value": "-999,716 BTC (-8.89%)"
+    "value": "-1,004,204 BTC (-8.90%)"
    },
    {
     "name": "Cán cân hỗ trợ / cản trong ±10% quanh giá",
     "light": "🟢",
-    "value": "+42.2% (hỗ trợ 2,456,893 BTC · cản 999,319 BTC)"
+    "value": "+40.5% (hỗ trợ 2,432,407 BTC · cản 1,028,920 BTC)"
    },
    {
     "name": "Net Realized P/L 7 ngày",
@@ -288,13 +288,13 @@
   "market": {
    "total_mcap": 1776271206929.18,
    "total_mcap_change_24h": 2.68,
-   "btc_mcap": 950951879821.25,
-   "btc_change_24h": 7.38,
-   "usdt_usdc": 239481035180.01,
-   "adjusted_btc_dom": 61.88,
-   "alt_ex_stables": 585838291927.92,
-   "alt_change_24h": -3.16,
-   "fetched_at_utc": "2026-12-19 14:16"
+   "btc_mcap": 951260772567.02,
+   "btc_change_24h": 7.13,
+   "usdt_usdc": 239480049037.63,
+   "adjusted_btc_dom": 61.9,
+   "alt_ex_stables": 585530385324.53,
+   "alt_change_24h": -2.83,
+   "fetched_at_utc": "2026-12-19 14:23"
   },
   "etf": {
    "source": "SoSoValue",
@@ -601,8 +601,8 @@
   "market_extra": {
    "funding_apr_pct": 6.03,
    "hl_funding_apr_pct": 10.95,
-   "oi_usd": 2255530390.0,
-   "oi_btc_chg_7d_pct": 0.57,
+   "oi_usd": 2257278651.0,
+   "oi_btc_chg_7d_pct": 0.65,
    "long_short_ratio": 1.94,
    "taker_buy_sell_7d": 0.998,
    "stables_total_usd": 278768054721.0,
@@ -610,8 +610,8 @@
    "stables_chg_30d_usd": -5618928558.0,
    "usdt_usd": 170016416764.0,
    "usdc_usd": 69287832903.0,
-   "cb_premium_7d_pct": -0.0017,
-   "cb_premium_now_pct": -0.0832,
+   "cb_premium_7d_pct": -0.0001,
+   "cb_premium_now_pct": 0.0902,
    "fear_greed": 12.0,
    "fear_greed_7d_ago": 7.0,
    "fear_greed_class": "Sợ hãi cực độ",
@@ -629,11 +629,11 @@
      "weight": 0.3,
      "score": 0.0,
      "signals": [
-      "🔴 Giá so với giá vốn STH (holder < 155 ngày): -18.5% (STH $58,080)",
-      "🟡 Giá so với giá vốn LTH (holder ≥ 155 ngày): +1.4% (LTH $46,674)",
+      "🔴 Giá so với giá vốn STH (holder < 155 ngày): -18.6% (STH $58,080)",
+      "🟡 Giá so với giá vốn LTH (holder ≥ 155 ngày): +1.2% (LTH $46,674)",
       "🟢 % cung đang lỗ — thay đổi 7 ngày: 56.5% (-1.0 điểm %)",
-      "🟢 Cung giá hiện tại → ATH (cấu trúc 7 ngày, cùng mốc giá): -999,716 BTC (-8.89%)",
-      "🟢 Cán cân hỗ trợ / cản trong ±10% quanh giá: +42.2% (hỗ trợ 2,456,893 BTC · cản 999,319 BTC)",
+      "🟢 Cung giá hiện tại → ATH (cấu trúc 7 ngày, cùng mốc giá): -1,004,204 BTC (-8.90%)",
+      "🟢 Cán cân hỗ trợ / cản trong ±10% quanh giá: +40.5% (hỗ trợ 2,432,407 BTC · cản 1,028,920 BTC)",
       "🔴 Net Realized P/L 7 ngày: −$29.87B",
       "🔴 SOPR trung bình 7 ngày: 0.957 (đến 12/12)"
      ]
@@ -644,7 +644,7 @@
      "score": -0.5,
      "signals": [
       "🔴 Dòng tiền ETF BTC 5 phiên: −$902.3M (phiên 18/12: +$12.6M)",
-      "🟡 Coinbase Premium TB 7 ngày: -0.002%"
+      "🟡 Coinbase Premium TB 7 ngày: -0.000%"
      ]
     },
     {
@@ -653,7 +653,7 @@
      "score": 0.0,
      "signals": [
       "🟡 Funding perp BTC (TB 3 ngày, năm hóa): +5.4%/năm — bình thường",
-      "🟡 Open interest 7 ngày (tính bằng BTC): +0.6% · giá 7 ngày -0.6% · đòn bẩy không tăng rõ",
+      "🟡 Open interest 7 ngày (tính bằng BTC): +0.6% · giá 7 ngày -0.7% · đòn bẩy không tăng rõ",
       "🟡 Tỷ lệ tài khoản long/short (OKX): 1.94",
       "🟡 Lực mua chủ động / bán chủ động 7 ngày: 0.998"
      ]
@@ -810,6 +810,13 @@
     "time_utc": "2026-12-19 13:45"
    },
    {
+    "title": "Should You Buy Bitcoin While It's Under $50,000? The Answer Might Shock You. - Yahoo Finance",
+    "title_vi": "Bạn có nên mua Bitcoin khi nó ở mức dưới 50.000 USD? Câu trả lời có thể khiến bạn sốc. - Tài chính Yahoo",
+    "source": "Yahoo Finance",
+    "category": "Bitcoin",
+    "time_utc": "2026-12-19 13:20"
+   },
+   {
     "title": "Should You Buy Bitcoin While It's Under $50,000? The Answer Might Shock You. - Nasdaq",
     "title_vi": "Bạn có nên mua Bitcoin khi nó ở mức dưới 50.000 USD? Câu trả lời có thể khiến bạn sốc. - Nasdaq",
     "source": "Nasdaq",
@@ -824,15 +831,8 @@
     "time_utc": "2026-12-19 13:03"
    },
    {
-    "title": "Should You Buy Bitcoin While It's Under $50,000? The Answer Might Shock You. - The Motley Fool",
-    "title_vi": "Bạn có nên mua Bitcoin khi nó ở mức dưới 50.000 USD? Câu trả lời có thể khiến bạn sốc. - Kẻ ngốc nghếch",
-    "source": "The Motley Fool",
-    "category": "Bitcoin",
-    "time_utc": "2026-12-19 13:00"
-   },
-   {
     "title": "Bitcoin tops $47,000 in 6% jump as crypto rally wipes out $313M in BTC, ETH shorts - CoinDesk",
-    "title_vi": "Bitcoin đạt mức 47.000 đô la với mức tăng 6% khi cuộc biểu tình tiền điện tử xóa sạch 313 triệu đô la tiền bán BTC, ETH - CoinDesk",
+    "title_vi": "Bitcoin đạt 47.000 đô la với mức tăng 6% khi cuộc biểu tình tiền điện tử xóa sạch 313 triệu đô la tiền bán BTC, ETH - CoinDesk",
     "source": "CoinDesk",
     "category": "Bitcoin",
     "time_utc": "2026-12-19 12:39"
@@ -853,7 +853,7 @@
    },
    {
     "title": "Bitcoin Down 65% From All-Time High: Could a US Dollar Reversal Signal a Market Bottom? - Yahoo Finance",
-    "title_vi": "Bitcoin giảm 65% so với mức cao nhất mọi thời đại: Liệu sự đảo ngược của đồng đô la Mỹ có thể báo hiệu đáy thị trường? - Tài chính Yahoo",
+    "title_vi": "Bitcoin giảm 65% so với mức cao nhất mọi thời đại: Sự đảo ngược của đồng đô la Mỹ có thể báo hiệu đáy thị trường không? - Tài chính Yahoo",
     "source": "Yahoo Finance",
     "category": "Bitcoin",
     "time_utc": "2026-12-19 12:07"
@@ -863,20 +863,20 @@
  },
  "near": {
   "price_live": 2.38,
-  "change_24h": 6.29776,
+  "change_24h": 6.06073,
   "holdings": 5000.0,
   "holdings_value_usd": 11900.0,
   "cost_basis_est": 3.3098,
   "supply_in_loss_est_pct": 85.8,
-  "tvl": 113391126.0,
-  "tvl_chg_30d_pct": -26.256552551413726,
+  "tvl": 113390211.0,
+  "tvl_chg_30d_pct": -26.257147617860245,
   "stables": 130471122.29,
   "staking_ratio": 46.0666,
   "funding_apr": 10.95,
-  "oi_usd": 33186850.058,
+  "oi_usd": 33275293.05,
   "long_short_ratio": 1.6,
-  "whale_flow_7d": 5822201.024275396,
-  "exchange_flow_7d": -11182701.026283909,
+  "whale_flow_7d": 5875686.19540648,
+  "exchange_flow_7d": -11181727.293720508,
   "etf": {
    "latest_date": "2026-12-18",
    "latest_usd": 0,
@@ -921,10 +921,10 @@
    "tracked_stake": 342163413,
    "epoch": {
     "epoch": 5090,
-    "epoch_hours": 7.84,
+    "epoch_hours": 7.82,
     "epoch_start_utc": "2026-12-19 07:20"
    },
-   "snapshot_utc": "2026-12-19 14:20"
+   "snapshot_utc": "2026-12-19 14:26"
   },
   "stake_flows_1d": {
    "days": 1,
@@ -938,10 +938,10 @@
    "tracked_stake": 342163413,
    "epoch": {
     "epoch": 5090,
-    "epoch_hours": 7.84,
+    "epoch_hours": 7.82,
     "epoch_start_utc": "2026-12-19 07:20"
    },
-   "snapshot_utc": "2026-12-19 14:20"
+   "snapshot_utc": "2026-12-19 14:26"
   },
   "stake_events_recent": [
    {
@@ -1546,7 +1546,7 @@
       "ETF NEAR giao ngay (Mỹ) — 5 phiên: +$727.77K (+1.1% tổng tài sản) · phiên 18/12: +$0",
       "Hủy stake ròng 7 ngày (người ủy thác lớn): +4.19M Ⓝ (+1.22% lượng stake theo dõi) · đang chờ mở khóa 1.91M Ⓝ",
       "Áp lực bán 7 ngày (nạp sàn ròng + rời chuỗi qua bridge): -1.66M Ⓝ = sàn -5.40M Ⓝ + bridge 3.74M Ⓝ · Intents 0 Ⓝ · 1063 lệnh ≥50k",
-      "Ví cá voi — dòng ròng 7 ngày: +5.82M Ⓝ (+2.39%) — tăng",
+      "Ví cá voi — dòng ròng 7 ngày: +5.88M Ⓝ (+2.41%) — tăng",
       "Ví sàn — nạp/rút ròng 7 ngày: -11.18M Ⓝ (-20.22%) — rút khỏi sàn"
      ]
     },
@@ -1554,7 +1554,7 @@
      "name": "Tin tức",
      "score": 0.0,
      "signals": [
-      "Tin 3 ngày gần nhất (gắn nhãn theo từ khóa): 4 tích cực · 4 tiêu cực · 16 trung tính"
+      "Tin 3 ngày gần nhất (gắn nhãn theo từ khóa): 4 tích cực · 4 tiêu cực · 17 trung tính"
      ]
     }
    ]
@@ -1598,25 +1598,25 @@
    }
   ]
  },
- "near_generated_utc": "2026-12-19 14:22",
+ "near_generated_utc": "2026-12-19 14:28",
  "link": {
-  "generated_utc": "2026-12-19 14:23",
-  "price_live": 8.01,
-  "change_24h": 6.36691,
+  "generated_utc": "2026-12-19 14:28",
+  "price_live": 7.99,
+  "change_24h": 6.1582,
   "holdings": 450.0,
-  "holdings_value_usd": 3604.5,
-  "score": 60.0,
+  "holdings_value_usd": 3595.5,
+  "score": 56.0,
   "verdict": "🟢 Hơi tích cực",
   "categories": [
    {
     "name": "Giá & xu hướng",
-    "score": -0.2,
+    "score": -0.4,
     "signals": [
-     "🟡 Giá so với EMA50: -9.8%",
+     "🔴 Giá so với EMA50: -10.0%",
      "🔴 EMA20 so với EMA50: EMA20 dưới EMA50",
-     "🟢 Biến động 7 ngày: +11.6%",
+     "🟢 Biến động 7 ngày: +11.4%",
      "🟡 RSI 14 ngày: 41",
-     "🔴 Giá so với giá vốn ước tính: -21.5% (giá vốn $10.21)"
+     "🔴 Giá so với giá vốn ước tính: -21.7% (giá vốn $10.21)"
     ]
    },
    {
@@ -1667,13 +1667,13 @@
   ],
   "trend": {
    "ma50": 9.08,
-   "vs_ma50": -11.78,
+   "vs_ma50": -12.0,
    "ma200": 9.87,
-   "vs_ma200": -18.87,
-   "chg_7d": 11.65,
-   "chg_30d": -14.04,
-   "chg_90d": -34.47,
-   "chg_365d": -34.64
+   "vs_ma200": -19.08,
+   "chg_7d": 11.37,
+   "chg_30d": -14.25,
+   "chg_90d": -34.64,
+   "chg_365d": -34.8
   },
   "etf": {
    "date": "2026-12-18",
@@ -1711,12 +1711,12 @@
   "derivatives": {
    "funding_apr": 5.6,
    "long_short_ratio": 2.17,
-   "oi_usd": 22247828.6,
+   "oi_usd": 22270836.89,
    "hl_funding_apr": 10.95
   },
   "news_top": [
    "2026-12-19 13:05 ⚪ Cập nhật dự án hàng tuần: Ethereum Glamsterdam có thể tăng gấp ba giới hạn gas, Uniswap phê duyệt tăng phí 150% cho một số nhóm v4, Lido tạm dừng đặt cược trực tiếp sau khi thay đổi phí liên kết chuỗi, v.v. - Substack",
-   "2026-12-19 11:44 ⚪ Giá Chainlink hôm nay, giá trực tiếp từ LINK đến USD, vốn hóa thị trường và biểu đồ - CoinMarketCap",
+   "2026-12-19 11:44 ⚪ Giá Chainlink hôm nay, giá trực tiếp, vốn hóa thị trường và biểu đồ từ LINK đến USD - CoinMarketCap",
    "2026-12-19 10:36 ⚪ USD.AI đã đặt tên cho Chainlink CCIP là cơ sở hạ tầng chuỗi chéo độc quyền với tài sản hơn 1 tỷ USD. - Pluang",
    "2026-12-19 09:49 ⚪ Giá ChainLink (LINK) hôm nay | Báo giá & Tin tức - Moomoo",
    "2026-12-19 07:11 ⚪ Dự đoán giá Chainlink (LINK): 7,99 USD kiểm tra mức kháng cự sau đợt phục hồi với khối lượng thấp và định vị hợp đồng tương lai mát mẻ hơn - Tin tức Blockchain",
