@@ -1,5 +1,5 @@
 {
- "updated_at_utc": "2026-12-19 14:23",
+ "updated_at_utc": "2026-12-19 16:17",
  "daily": {
   "2025-10-03": {
    "stables_total": 298069179501.0,
@@ -3853,7 +3853,7 @@
    "taker_buy": 5049981.84
   },
   "2026-11-16": {
-   "funding_apr": 3.1007657365983,
+   "funding_apr": 6.73296845180325,
    "price": 64879.4,
    "stables_total": 286186546629.0,
    "usdt": 175345360595.0,
@@ -4196,8 +4196,8 @@
    "stables_total": 278599401472.0,
    "usdt": 171879634021.0,
    "usdc": 68801956451.0,
-   "cb_premium_pct": 0.01408798351606085,
-   "cb_premium_hours": 21,
+   "cb_premium_pct": 0.012914482114657096,
+   "cb_premium_hours": 19,
    "oi_usd": 2472999567.4945,
    "perp_volume_usd": 11759175796.7621,
    "taker_sell": 8041867.1,
@@ -4374,29 +4374,31 @@
    "cb_premium_hours": 24,
    "fng": 10.0,
    "fng_class": "Extreme Fear",
-   "oi_usd": 2257278651.4818,
-   "perp_volume_usd": 6482125141.3829,
-   "long_short_ratio": 1.94,
-   "taker_sell": 6368603.57,
-   "taker_buy": 6550410.17
+   "oi_usd": 2263039529.8912,
+   "perp_volume_usd": 6672093960.0563,
+   "long_short_ratio": 1.91,
+   "taker_sell": 6630868.04,
+   "taker_buy": 6768260.58
   },
   "2026-12-19": {
-   "funding_apr": 6.0348092493639,
-   "price": 47289.1,
+   "funding_apr": 5.505284498614201,
+   "price": 47187.9,
    "fng": 12.0,
    "fng_class": "Extreme Fear",
-   "stables_total": 278768054721.25,
-   "usdc": 69287832902.86,
-   "usdt": 170016416763.97,
-   "cb_premium_pct": 0.009377025699175423,
-   "cb_premium_hours": 15
+   "stables_total": 278757278112.23,
+   "usdc": 69288179608.99,
+   "usdt": 170018118255.3,
+   "cb_premium_pct": 0.0038859867473905363,
+   "cb_premium_hours": 17,
+   "taker_sell": 75001.34,
+   "taker_buy": 57177.920000000006
   }
  },
  "now": {
   "hl_funding_apr": 10.950000000000001,
-  "hl_oi_usd": 2225759767.6391997,
-  "cb_premium_now": 0.09020731674822535,
-  "cb_premium_hour_utc": "2026-12-19 14:00"
+  "hl_oi_usd": 2236437278.13912,
+  "cb_premium_now": -0.005856371567292129,
+  "cb_premium_hour_utc": "2026-12-19 16:00"
  },
  "errors": []
 }
