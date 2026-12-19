@@ -1300,13 +1300,18 @@
    "realized_loss": -7916865225.42
   },
   "2026-12-17": {
-   "btc_price": 45426.81
+   "btc_price": 45426.81,
+   "realized_profit": 514720477.81,
+   "realized_loss": -10153535515.15
+  },
+  "2026-12-18": {
+   "btc_price": 45702.63
   }
  },
- "updated_at_utc": "2026-12-18 00:19",
+ "updated_at_utc": "2026-12-19 00:18",
  "last_attempt": {
-  "realized_profit": "2026-12-18",
-  "realized_loss": "2026-12-18",
-  "btc_price": "2026-12-18"
+  "realized_profit": "2026-12-19",
+  "realized_loss": "2026-12-19",
+  "btc_price": "2026-12-19"
  }
 }
