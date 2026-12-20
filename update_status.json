@@ -1,16 +1,16 @@
 {
  "fatal": [],
- "last_run_utc": "2026-12-20 10:18",
+ "last_run_utc": "2026-12-20 12:08",
  "market": {
-  "total_mcap": 1724705108103.133,
-  "total_mcap_change_24h": -5.507461688438328,
-  "btc_mcap": 933227094420.3558,
-  "btc_change_24h": -1.2844334983128465,
-  "usdt_usdc": 239438204003.86496,
-  "adjusted_btc_dom": 62.83228232209929,
-  "alt_ex_stables": 552039809678.9124,
-  "alt_change_24h": -13.804981449010645,
-  "fetched_at_utc": "2026-12-20 10:17"
+  "total_mcap": 1725972926323.0464,
+  "total_mcap_change_24h": -5.5250504385111405,
+  "btc_mcap": 935231415098.0381,
+  "btc_change_24h": -1.361933597596379,
+  "usdt_usdc": 239432093469.5197,
+  "adjusted_btc_dom": 62.91326779788425,
+  "alt_ex_stables": 551309417755.4886,
+  "alt_change_24h": -13.769333078567058,
+  "fetched_at_utc": "2026-12-20 12:08"
  },
  "telegram": {
   "sth_state": "below",
@@ -61,14 +61,7 @@
   "source": "SoSoValue",
   "latest": "2026-12-18",
   "sessions": 508,
-  "notes": [],
-  "alts": {
-   "NEAR": "52 phiên",
-   "LINK": "53 phiên",
-   "ETH": "53 phiên",
-   "SOL": "53 phiên",
-   "XRP": "53 phiên"
-  }
+  "skipped": "đã lấy 1.8 giờ trước"
  },
  "market_extra": {
   "done": {
