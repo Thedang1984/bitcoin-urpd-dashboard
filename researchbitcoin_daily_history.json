@@ -809,6 +809,12 @@
    "supply_in_loss_percent": 0.5654099787160969,
    "sth_realized_price": 58079.88628882763,
    "lth_realized_price": 46674.4253538163
+  },
+  "2026-12-19": {
+   "supply_in_loss": 10417112.39903424,
+   "supply_in_loss_percent": 0.5175650745783055,
+   "sth_realized_price": 58031.362058772356,
+   "lth_realized_price": 46672.947236967615
   }
  },
  "last_attempt_date": "2026-10-30",
@@ -913,5 +919,5 @@
  },
  "last_manual_batch_date": "2026-09-28",
  "last_manual_batch_status": "✓ realizedprofit: đã có cache | ✓ realizedloss: đã có cache | ✓ supply_in_loss: đã có cache | ✓ supply_in_loss_percent: đã có cache | ✓ price: đã có cache",
- "updated_at_utc": "2026-12-19 01:22"
+ "updated_at_utc": "2026-12-20 00:17"
 }
