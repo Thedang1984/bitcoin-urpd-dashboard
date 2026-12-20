@@ -1,16 +1,16 @@
 {
  "fatal": [],
- "last_run_utc": "2026-12-20 00:18",
+ "last_run_utc": "2026-12-20 02:21",
  "market": {
-  "total_mcap": 1767328880669.958,
-  "total_mcap_change_24h": -0.8862417797404598,
-  "btc_mcap": 943478450194.7406,
-  "btc_change_24h": 2.368481831898716,
-  "usdt_usdc": 239420779894.06934,
-  "adjusted_btc_dom": 61.74968571183253,
-  "alt_ex_stables": 584429650581.1481,
-  "alt_change_24h": -6.053504235004848,
-  "fetched_at_utc": "2026-12-20 00:18"
+  "total_mcap": 1758613535516.9194,
+  "total_mcap_change_24h": -3.3307986338997955,
+  "btc_mcap": 940119844914.705,
+  "btc_change_24h": -0.6481793425007492,
+  "usdt_usdc": 239416452492.8849,
+  "adjusted_btc_dom": 61.88267838451556,
+  "alt_ex_stables": 579077238109.3296,
+  "alt_change_24h": -8.602828180132017,
+  "fetched_at_utc": "2026-12-20 02:20"
  },
  "telegram": {
   "sth_state": "below",
@@ -25,37 +25,30 @@
  "urpd": {
   "latest_date": "2026-12-20",
   "changed": [
-   "2026-12-19",
    "2026-12-20"
   ],
   "errors": []
  },
  "research": {
-  "updated": {
-   "supply_in_loss": 1,
-   "supply_in_loss_percent": 1,
-   "sth_realized_price": 1,
-   "lth_realized_price": 1
-  },
+  "updated": {},
   "errors": []
  },
  "realized": {
-  "updated": {
-   "realized_profit": 1,
-   "realized_loss": 1,
-   "btc_price": 1
-  },
+  "updated": {},
   "errors": [],
-  "pending": []
+  "pending": [
+   "realized_profit",
+   "realized_loss"
+  ]
  },
  "onchain": {
-  "updated": {
-   "mvrv": 1,
-   "nupl": 1,
-   "sopr": 1
-  },
+  "updated": {},
   "errors": [],
-  "pending": [],
+  "pending": [
+   "mvrv",
+   "nupl",
+   "sopr"
+  ],
   "mvrv_estimate": {
    "k": 1.0048,
    "calib_days": 30,
@@ -67,8 +60,15 @@
   "errors": [],
   "source": "SoSoValue",
   "latest": "2026-12-18",
-  "sessions": 509,
-  "skipped": "đã lấy 5.9 giờ trước"
+  "sessions": 508,
+  "notes": [],
+  "alts": {
+   "NEAR": "52 phiên",
+   "LINK": "53 phiên",
+   "ETH": "53 phiên",
+   "SOL": "53 phiên",
+   "XRP": "53 phiên"
+  }
  },
  "market_extra": {
   "done": {
