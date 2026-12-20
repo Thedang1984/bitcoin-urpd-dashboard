@@ -1,16 +1,16 @@
 {
  "fatal": [],
- "last_run_utc": "2026-12-20 12:08",
+ "last_run_utc": "2026-12-20 12:18",
  "market": {
-  "total_mcap": 1725972926323.0464,
-  "total_mcap_change_24h": -5.5250504385111405,
-  "btc_mcap": 935231415098.0381,
-  "btc_change_24h": -1.361933597596379,
-  "usdt_usdc": 239432093469.5197,
-  "adjusted_btc_dom": 62.91326779788425,
-  "alt_ex_stables": 551309417755.4886,
-  "alt_change_24h": -13.769333078567058,
-  "fetched_at_utc": "2026-12-20 12:08"
+  "total_mcap": 1728426540329.7874,
+  "total_mcap_change_24h": -5.537531410445043,
+  "btc_mcap": 934214642060.2003,
+  "btc_change_24h": -1.5908594052855451,
+  "usdt_usdc": 239431190887.91986,
+  "adjusted_btc_dom": 62.741273329723946,
+  "alt_ex_stables": 554780707381.6671,
+  "alt_change_24h": -13.453115257133518,
+  "fetched_at_utc": "2026-12-20 12:17"
  },
  "telegram": {
   "sth_state": "below",
@@ -61,7 +61,7 @@
   "source": "SoSoValue",
   "latest": "2026-12-18",
   "sessions": 508,
-  "skipped": "đã lấy 1.8 giờ trước"
+  "skipped": "đã lấy 2.0 giờ trước"
  },
  "market_extra": {
   "done": {
