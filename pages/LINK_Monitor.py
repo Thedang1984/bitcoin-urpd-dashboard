@@ -1022,7 +1022,7 @@ def main_link():
     chg = live.get("change_24h")
     rp = 10.9
     pnl_pct = ((price - rp) / price * 100) if (rp and price) else None
-    loss_delta = (f"Lỗ {abs(pnl_pct):.1f}%" if pnl_pct < 0 else f"Lời {pnl_pct:.1f}%") if pnl_pct is not None else None
+    loss_delta = (f"Lỗ ước tính {abs(pnl_pct):.1f}%" if pnl_pct < 0 else f"Lời ước tính {pnl_pct:.1f}%") if pnl_pct is not None else None
     ui.kpis([
         {"label": "Giá LINK", "value": fmt_price(price), "delta": f"{chg:+.2f}% 24h" if chg is not None else None,
          "tone": ui.tone_of(chg)},
