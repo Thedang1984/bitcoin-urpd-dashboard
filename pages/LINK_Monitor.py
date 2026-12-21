@@ -1027,7 +1027,7 @@ def main_link():
         {"label": f"Vị thế {qty:,.0f} LINK", "value": fmt_big_usd(qty * price)},
         {"label": "Điểm tổng hợp", "value": f"{rep['score']:.0f}/100" if rep else "N/A",
          "sub": ui.clean(rep["verdict"]) if rep else None},
-        {"label": "Giá vốn ước tính", "value": fmt_price(rp),
+        {"label": "Giá vốn ước tính", "value": fmt_price(rp)},
          "delta": f"{100 if price < rp else 0}% cung đang lỗ" if rp else None,
          "tone": "neg" if (rp and price < rp) else "neutral",
         {"label": "Đang stake (v0.2)", "value": fmt_link(f7.get("stake_total_now")),
