@@ -1029,8 +1029,8 @@ def main_link():
          "sub": ui.clean(rep["verdict"]) if rep else None},
         {"label": "Giá vốn ước tính", "value": fmt_price(rp)},
          "delta": f"{100 if price < rp else 0}% cung đang lỗ" if rp else None,
-         "tone": "neg" if (rp and price < rp) else "neutral",
-        {"label": "Đang stake (v0.2)", "value": fmt_link(f7.get("stake_total_now")),
+         {"tone": "neg" if (rp and price < rp) else "neutral",
+        "label": "Đang stake (v0.2)", "value": fmt_link(f7.get("stake_total_now")),
          "delta": (fmt_link(f7.get("stake_total_chg"), signed=True) + " / 7 ngày") if f7.get("stake_total_chg") is not None else None,
          "tone": ui.tone_of(f7.get("stake_total_chg"))},
     ], cols=5)
