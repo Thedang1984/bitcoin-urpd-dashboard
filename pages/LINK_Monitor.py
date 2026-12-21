@@ -924,7 +924,7 @@ def write_link_report(data):
         except Exception:
             continue
     price = live.get("price") or float(df.price.dropna().iloc[-1])
-    qty = safe_float(clean_secret(os.environ.get("LINK_HOLDINGS", ""))) or 450.0
+    qty = safe_float(clean_secret(os.environ.get("LINK_HOLDINGS", ""))) or 950.0
     model = cost_basis_model(df)
     mm = model_metrics(model, price)
     sup, res = find_zones(model, price)
@@ -1006,9 +1006,9 @@ def main_link():
     live = live_link()
     price = live.get("price") or float(df.price.dropna().iloc[-1])
     try:
-        default_qty = float(_secret("LINK_HOLDINGS") or 450)
+        default_qty = float(_secret("LINK_HOLDINGS") or 950)
     except ValueError:
-        default_qty = 450.0
+        default_qty = 950.0
     qty = st.sidebar.number_input("Số LINK bạn giữ", min_value=0.0, value=default_qty, step=10.0, key="link_qty")
     model = cost_basis_model(df)
     mm = model_metrics(model, price)
