@@ -1020,7 +1020,7 @@ def main_link():
     f1, f7, f30 = flows_summary(df, 1), flows_summary(df, 7), flows_summary(df, 30)
 
     chg = live.get("change_24h")
-    rp = mm.get("realized_price")
+    rp = 10.9
     ui.kpis([
         {"label": "Giá LINK", "value": fmt_price(price), "delta": f"{chg:+.2f}% 24h" if chg is not None else None,
          "tone": ui.tone_of(chg)},
