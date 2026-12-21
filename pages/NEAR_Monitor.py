@@ -2201,7 +2201,7 @@ def write_near_report(data):
     es = etf_summary(etf)
     flows = flows_for_report(data)
     rep = compute_report(df, mm.get("realized_price"), wf, data.get("news"), etf=etf, flows=flows)
-    qty = safe_float(clean_secret(os.environ.get("NEAR_HOLDINGS", ""))) or 5000.0
+    qty = safe_float(clean_secret(os.environ.get("NEAR_HOLDINGS", ""))) or 990.0
 
     def lv(col):
         v, _ = last_val(df, col)
@@ -2488,7 +2488,7 @@ def send_near_telegram(data):
                          flows=flows_for_report(data))
     if not rep:
         return False
-    qty = safe_float(clean_secret(os.environ.get("NEAR_HOLDINGS", ""))) or 5000.0
+    qty = safe_float(clean_secret(os.environ.get("NEAR_HOLDINGS", ""))) or 990.0
     head, cond, agree = outlook_text(rep, zones)
     lines = [f"<b>🟢 NEAR — báo cáo {today}</b>",
              _tg_html(f"Giá **{fmt_price(price)}**" + (f" ({live['change_24h']:+.2f}% 24h)" if live.get("change_24h") is not None else "")
@@ -3308,7 +3308,7 @@ def tab_report(live, df, mm, mseries, zones, wf, news, version, etf=None, flows=
     # ---- Vị thế của bạn
     ui.section("💼 Vị thế của bạn")
     a, b = st.columns(2)
-    default_qty = safe_float(_secret("NEAR_HOLDINGS")) or 5000.0
+    default_qty = safe_float(_secret("NEAR_HOLDINGS")) or 990.0
     qty = a.number_input("Số NEAR đang giữ", min_value=0.0, value=default_qty, step=100.0, key="near_qty")
     cost = b.number_input("Giá vốn trung bình của bạn (USD/NEAR) — để 0 nếu không muốn nhập", min_value=0.0,
                           value=0.0, step=0.01, format="%.4f", key="near_cost")
